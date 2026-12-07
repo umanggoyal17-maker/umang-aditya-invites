@@ -60,7 +60,6 @@ const brideCelebrations = [
     title: 'Haldi',
     local: 'हल्दी',
     start: '2027-01-17T11:15:00+05:30',
-    includeInWeddingDayInvite: true,
     ...brideHome
   },
   { ...cocktail, title: 'Cocktail Party' },
@@ -84,7 +83,7 @@ export const invitationDescription = 'Wedding invitation for Aditya Arora and Um
 export const weddingDayDescription = 'Wedding invitation for Aditya Arora and Umang Goyal in Faridabad on 18 January 2027.';
 export const brideInvitationTitle = 'Umang Goyal & Aditya Arora · Wedding Invitation';
 export const brideInvitationDescription = 'Wedding invitation for Umang Goyal and Aditya Arora in Faridabad, 16–18 January 2027.';
-export const brideWeddingDayDescription = 'Wedding invitation for Umang Goyal and Aditya Arora in Faridabad, with Haldi on 17 January and the wedding on 18 January 2027.';
+export const brideWeddingDayDescription = 'Wedding invitation for Umang Goyal and Aditya Arora in Faridabad on 18 January 2027.';
 
 export function weddingFor(source, { weddingDayOnly = false, brideSide = false } = {}) {
   const separateElders = source.theme === 'himadri' || source.theme === 'lifafa';
@@ -93,7 +92,7 @@ export function weddingFor(source, { weddingDayOnly = false, brideSide = false }
   const { hi, tr, rsvp, ...design } = source;
   const schedule = brideCelebrations;
   const ceremonies = weddingDayOnly
-    ? schedule.filter(({ start, includeInWeddingDayInvite }) => includeInWeddingDayInvite || start.slice(0, 10) === weddingDate)
+    ? schedule.filter(({ start }) => start.slice(0, 10) === weddingDate)
     : schedule;
 
   return {
