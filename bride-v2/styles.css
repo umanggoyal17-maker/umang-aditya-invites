@@ -144,7 +144,7 @@ h1 > span { display: block; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 48px; font-size: 10px; letter-spacing: 1.2px; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; letter-spacing: 0; font-size: 12px; }
 
-.intro { position: fixed; inset: 0; max-width: none; max-height: none; width: 100%; height: 100%; height: 100dvh; margin: 0; padding: 0; border: 0; color: var(--jade); background: var(--ivory); overflow-y: auto; }
+.intro { display: none; position: fixed; inset: 0; max-width: none; max-height: none; width: 100%; height: 100%; height: 100dvh; margin: 0; padding: 0; border: 0; color: var(--jade); background: var(--ivory); overflow-y: auto; }
 .intro::backdrop { background: var(--ivory); }
 .intro[open] { display: flex; flex-direction: column; }
 .intro[open]::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(#faf8f1c9, #faf8f166), url("./assets/mountains-desktop.webp") center / cover; }

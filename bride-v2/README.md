@@ -58,12 +58,12 @@ publication until the Pages deployment and a fresh HTTP check succeed.
 
 ## Validation
 
-The local browser suite passed 30 checks, including Chrome at 320, 360, 390,
+The local browser suite passed 31 checks, including Chrome at 320, 360, 390,
 430, 768, 1024, 1440, and 1920 CSS pixels; WebKit on desktop and an emulated
 iPhone 13; an emulated Android touch viewport; all six ceremonies and family
 details; source-preserving map targets; calendar download; opt-in music;
 sharing fallback; intro skip, Escape, timeout, repeat visits and deep links;
-disabled JavaScript; blocked storage; and countdown states before, on, and
+disabled JavaScript; blocked storage; unavailable native dialogs; and countdown states before, on, and
 after the wedding. Automated axe-core checks reported no WCAG 2.2 AA-tagged
 violations on desktop, mobile, or the intro. Screenshots were visually reviewed.
 This is browser automation, not testing on physical phones or inside WhatsApp.
