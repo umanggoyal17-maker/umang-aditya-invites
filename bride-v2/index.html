@@ -33,6 +33,8 @@
   <link rel="stylesheet" href="./date-highlight.css?v=story-20261213">
   <link rel="stylesheet" href="./opening.css?v=art-only-20261213">
   <link rel="stylesheet" href="./story.css?v=story-20261213">
+  <link rel="stylesheet" href="./celebrations.css?v=day-cards-20261214">
+  <script src="./celebrations.js?v=day-cards-20261214" defer></script>
   <script src="./opening.js?v=fullscreen-20261213" defer></script>
   <script src="./invitation.js?v=art-only-20261213" defer></script>
   <script src="./date-highlight.js?v=story-20261213" defer></script>
@@ -99,7 +101,7 @@
           <p class="inside-eyebrow">The bride</p>
           <h3>Umang Goyal</h3>
           <p class="inside-relationship">Daughter of</p>
-          <p class="inside-relatives">Mrs. Gunjan Goyal &amp; Mr. Ravi Goyal</p>
+          <p class="inside-relatives"><strong>Mrs. Gunjan Goyal &amp; Mr. Ravi Goyal</strong></p>
           <p class="inside-grandparents">Granddaughter of<br>Late O.P. Goel &amp; Late Rajrani Goel</p>
         </div>
         <div class="inside-join" aria-hidden="true">weds</div>
@@ -107,72 +109,95 @@
           <p class="inside-eyebrow">The groom</p>
           <h3>Aditya Arora</h3>
           <p class="inside-relationship">Son of</p>
-          <p class="inside-relatives">Mrs. Rashmi Arora &amp; Mr. Rajiv Arora</p>
+          <p class="inside-relatives"><strong>Mrs. Rashmi Arora &amp; Mr. Rajiv Arora</strong></p>
           <p class="inside-grandparents">Grandson of<br>Late Kewal Krishan &amp; Late Promila Arora</p>
         </div>
       </div>
       <img class="inside-landscape" data-inside-art="landscape" src="./assets/inside/couple-landscape.webp" alt="" width="590" height="235" loading="lazy" decoding="async">
-      <p class="inside-endnote">18 JANUARY 2027 · FARIDABAD</p>
+      <p class="inside-endnote"><strong><time datetime="2027-01-18">18 JANUARY 2027</time></strong> · FARIDABAD</p>
     </section>
     <section class="inside-leaf" id="schedule" tabindex="-1" data-inside-page="celebrations" aria-labelledby="schedule-title">
       <div class="inside-leaf-body">
-        <p class="inside-eyebrow">Three days. Countless memories.</p>
+        <p class="inside-eyebrow">16–18 January 2027 · Faridabad</p>
         <h2 id="schedule-title">The celebrations</h2>
-        <p class="inside-subtitle">Come for the rituals.<br>Stay for the memories.</p>
-        <div id="cameo-inside-day-16" data-inside-programme="16" aria-label="Saturday 16 January 2027">
-          <p class="inside-day-heading">Saturday · 16 January 2027</p>
-          <article class="inside-event" aria-labelledby="cameo-inside-mehndi">
-            <img class="inside-event-art" data-inside-art="mehndi" src="./assets/inside/mehndi.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <h3 id="cameo-inside-mehndi">Mehndi Ceremony</h3>
-            <p class="inside-hindi" lang="hi">मेहंदी</p>
-            <p class="inside-event-time">Time to be shared separately</p>
-            <p class="inside-event-description">The first colour of our celebration.</p>
-            <p class="inside-event-venue">Bride’s home · Faridabad</p>
-          </article>
+        <div class="inside-day-tabs" data-celebration-tabs aria-label="Choose a celebration date" hidden>
+          <button id="celebration-tab-16" type="button" data-celebration-day="16"><span>16 Jan</span><span>Saturday</span></button>
+          <button id="celebration-tab-17" type="button" data-celebration-day="17"><span>17 Jan</span><span>Sunday</span></button>
+          <button id="celebration-tab-18" type="button" data-celebration-day="18"><span>18 Jan</span><span>Monday</span></button>
         </div>
-        <div id="cameo-inside-day-17" data-inside-programme="17" aria-label="Sunday 17 January 2027">
-          <p class="inside-day-heading">Sunday · 17 January 2027</p>
+        <section class="inside-day-card" id="cameo-inside-day-16" data-inside-programme="16" aria-labelledby="celebration-date-16">
+          <div class="inside-day-header">
+            <p class="inside-day-label">Day one · Saturday</p>
+            <h3 class="inside-day-heading" id="celebration-date-16">16 January 2027</h3>
+          </div>
+          <article class="inside-event" aria-labelledby="cameo-inside-mehndi" aria-describedby="celebration-venue-16">
+            <img class="inside-event-art" data-inside-art="mehndi" src="./assets/inside/mehndi.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <div class="inside-event-copy">
+              <p class="inside-event-time"><time datetime="2027-01-16T17:00:00+05:30">5:00 PM</time></p>
+              <h4 id="cameo-inside-mehndi">Mehndi Ceremony</h4>
+              <p class="inside-hindi" lang="hi">मेहंदी</p>
+              <p class="inside-event-description">The first colour of our celebration.</p>
+            </div>
+          </article>
+          <p class="inside-day-venue" id="celebration-venue-16">Bride’s home · Faridabad</p>
+        </section>
+        <section class="inside-day-card" id="cameo-inside-day-17" data-inside-programme="17" aria-labelledby="celebration-date-17">
+          <div class="inside-day-header">
+            <p class="inside-day-label">Day two · Sunday</p>
+            <h3 class="inside-day-heading" id="celebration-date-17">17 January 2027</h3>
+          </div>
           <article class="inside-event" aria-labelledby="cameo-inside-haldi">
             <img class="inside-event-art" data-inside-art="haldi" src="./assets/inside/haldi.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <h3 id="cameo-inside-haldi">Haldi Ceremony</h3>
-            <p class="inside-hindi" lang="hi">हल्दी</p>
-            <p class="inside-event-time"><time datetime="2027-01-17T11:15:00+05:30">11:15 AM</time></p>
-            <p class="inside-event-description">A little sunshine. A whole lot of love.</p>
-            <p class="inside-event-venue">Bride’s home · Faridabad</p>
+            <div class="inside-event-copy">
+              <p class="inside-event-time"><time datetime="2027-01-17T11:15:00+05:30">11:15 AM</time></p>
+              <h4 id="cameo-inside-haldi">Haldi Ceremony</h4>
+              <p class="inside-hindi" lang="hi">हल्दी</p>
+              <p class="inside-event-description">A little sunshine. A whole lot of love.</p>
+              <p class="inside-event-venue">Bride’s home · Faridabad</p>
+            </div>
           </article>
           <article class="inside-event" aria-labelledby="cameo-inside-cocktail">
-            <img class="inside-event-art" data-inside-art="cocktail" src="./assets/inside/cocktail.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <h3 id="cameo-inside-cocktail">Cocktail Evening</h3>
-            <p class="inside-event-time"><time datetime="2027-01-17T19:00:00+05:30">7:00 PM</time></p>
-            <p class="inside-event-description">An evening of music, laughter<br>and togetherness.</p>
-            <p class="inside-event-venue">Delite Sarovar Portico · Faridabad</p>
+            <img class="inside-event-art" data-inside-art="cocktail" src="./assets/inside/cocktail-party.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="inside-event-copy">
+              <p class="inside-event-time"><time datetime="2027-01-17T19:00:00+05:30">7:00 PM</time></p>
+              <h4 id="cameo-inside-cocktail">Cocktail</h4>
+              <p class="inside-event-description">Raise a glass to love, laughter and new beginnings.</p>
+              <p class="inside-event-venue">Delite Sarovar Portico · Faridabad</p>
+            </div>
           </article>
-        </div>
-        <div id="cameo-inside-day-18" data-inside-programme="18" aria-label="Monday 18 January 2027">
-          <p class="inside-day-heading">Monday · 18 January 2027</p>
-          <article class="inside-event" aria-labelledby="cameo-inside-baraat">
+        </section>
+        <section class="inside-day-card" id="cameo-inside-day-18" data-inside-programme="18" aria-labelledby="celebration-date-18">
+          <div class="inside-day-header">
+            <p class="inside-day-label">Day three · Monday</p>
+            <h3 class="inside-day-heading" id="celebration-date-18">18 January 2027</h3>
+          </div>
+          <article class="inside-event" aria-labelledby="cameo-inside-baraat" aria-describedby="celebration-venue-18">
             <img class="inside-event-art" data-inside-art="baraat" src="./assets/inside/baraat.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <h3 id="cameo-inside-baraat">Baraat Arrival</h3>
-            <p class="inside-hindi" lang="hi">बारात</p>
-            <p class="inside-event-time"><time datetime="2027-01-18T19:00:00+05:30">7:00 PM</time></p>
-            <p class="inside-event-venue">The Swaram by SK · Faridabad</p>
+            <div class="inside-event-copy">
+              <p class="inside-event-time"><time datetime="2027-01-18T19:00:00+05:30">7:00 PM</time></p>
+              <h4 id="cameo-inside-baraat">Baraat Arrival</h4>
+              <p class="inside-hindi" lang="hi">बारात</p>
+            </div>
           </article>
-          <article class="inside-event" aria-labelledby="cameo-inside-jaimala">
+          <article class="inside-event" aria-labelledby="cameo-inside-jaimala" aria-describedby="celebration-venue-18">
             <img class="inside-event-art" data-inside-art="jaimala" src="./assets/inside/jaimala.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <h3 id="cameo-inside-jaimala">Jaimala Ceremony</h3>
-            <p class="inside-hindi" lang="hi">जयमाला</p>
-            <p class="inside-event-time"><time datetime="2027-01-18T20:15:00+05:30">8:15 PM</time></p>
-            <p class="inside-event-venue">The Swaram by SK · Faridabad</p>
+            <div class="inside-event-copy">
+              <p class="inside-event-time"><time datetime="2027-01-18T20:15:00+05:30">8:15 PM</time></p>
+              <h4 id="cameo-inside-jaimala">Jaimala Ceremony</h4>
+              <p class="inside-hindi" lang="hi">जयमाला</p>
+            </div>
           </article>
-          <article class="inside-event" aria-labelledby="cameo-inside-laavan">
+          <article class="inside-event" aria-labelledby="cameo-inside-laavan" aria-describedby="celebration-venue-18">
             <img class="inside-event-art" data-inside-art="laavan" src="./assets/inside/laavan.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <h3 id="cameo-inside-laavan">Laavan</h3>
-            <p class="inside-hindi" lang="hi">लावां</p>
-            <p class="inside-poetic">Taaron Ki Chhaon Mein</p>
-            <p class="inside-event-time"><time datetime="2027-01-18T21:15:00+05:30">9:15 PM</time></p>
-            <p class="inside-event-venue">The Swaram by SK · Faridabad</p>
+            <div class="inside-event-copy">
+              <p class="inside-event-time"><time datetime="2027-01-18T21:15:00+05:30">9:15 PM</time></p>
+              <h4 id="cameo-inside-laavan">Laavan</h4>
+              <p class="inside-hindi" lang="hi">लावां</p>
+              <p class="inside-poetic">Taaron Ki Chhaon Mein</p>
+            </div>
           </article>
-        </div>
+          <p class="inside-day-venue" id="celebration-venue-18">The Swaram by SK · Faridabad</p>
+        </section>
       </div>
     </section>
     <section class="inside-leaf" id="venues" tabindex="-1" data-inside-page="venues" aria-labelledby="venues-title">
@@ -187,7 +212,7 @@
           <a class="inside-action" href="https://maps.app.goo.gl/ztaHYJVT7gSah1WEA?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to the bride’s home on Google Maps, opens in a new tab">Get directions <span aria-hidden="true">↗</span></a>
         </article>
         <article class="inside-venue">
-          <p class="inside-eyebrow">Cocktail Evening</p>
+          <p class="inside-eyebrow">Cocktail</p>
           <h3>Delite Sarovar Portico</h3>
           <address>Plot No. 17–18, Neelam Bata Road, AC Nagar,<br>New Industrial Township, Faridabad,<br>Haryana 121001</address>
           <a class="inside-action" href="https://maps.app.goo.gl/Hc4TM2345s1sSKup9?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Delite Sarovar Portico on Google Maps, opens in a new tab">Get directions <span aria-hidden="true">↗</span></a>

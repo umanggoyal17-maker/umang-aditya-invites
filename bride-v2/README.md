@@ -19,7 +19,9 @@ The original root redirect, `bride/`,
 - The selected initials are extracted from the approved artwork and embedded
   in SVG containers; these are not newly drawn vector letterforms.
 - A matching, locally hosted 1200 × 630 PNG social preview and touch icon.
-- Two self-hosted English font families; readable, high-contrast event details.
+- Self-hosted Cormorant Garamond and Manrope, with Great Vibes calligraphy for
+  the bride/groom names. Parents' names and the date on the family page use a
+  dedicated, genuine bold Manrope font rather than synthetic bold.
 - A full-viewport, tap-anywhere 9.2-second opening: jade doors open in one marble gateway;
   the whole gateway disappears before the gold Ganesh drawing and statue appear;
   the blessing clears before the card reveal. Hard visibility boundaries prevent
@@ -46,8 +48,17 @@ The original root redirect, `bride/`,
   directions and a matching closing. Mobile follows the approved preview;
   desktop uses a wider, centred keepsake layout.
 - Full schedule, families, and directions in the initial HTML, even without JS.
-- Accurate ceremony names, original timings in IST, and explicit unknown Mehndi
-  timing. Laavan retains its original 9:15 PM data and its corrected poetic title.
+- Compact, clearly bordered event rows grouped into three illustrated day cards.
+  Accessible 16/17/18 January tabs show one complete day at a time, reducing
+  scrolling without changing the continuous invitation. Arrow keys, Home and
+  End switch days; direct day/event links select the matching card. All days
+  remain visible without JavaScript, when the tabs script fails, and in print.
+  Small/short screens and enlarged text can still scroll naturally; no event
+  content is clipped to force a fixed screen height.
+- Mehndi is 16 January at 5:00 PM as requested. The other original timings in IST
+  remain unchanged. Laavan retains 9:15 PM and its corrected poetic title.
+  The party is titled Cocktail throughout, with matching drinks-bar artwork
+  replacing the sitar/tabla illustration; the original asset is left unused.
 - Bombay Summer by Shane Ivers: a free CC BY 4.0 Indian instrumental with
   bansuri, sitar and tabla, chosen for the warm, gentle direction rather than
   as a recording or imitation of Saibo. The single local audio element starts
@@ -71,8 +82,9 @@ The original root redirect, `bride/`,
 The event, venue, map, parent, and grandparent details come from the unchanged
 `nimantran-assets/wedding.js` at original commit `3967a46`. All six bride-side
 ceremonies are retained, with bride-first presentation and #UmangWedsAditya.
-No contact numbers, new addresses, guest data, or invented ceremony times are
-added. The existing residential address is retained as requested. This is a
+The Mehndi time is the user-provided update above; no other ceremony time is
+changed. No contact numbers, new addresses or guest data are added.
+The existing residential address is retained as requested. This is a
 public invitation: the address and directions remain public. The social preview
 does not include residential or family details. There is no RSVP data collection.
 There are no SoundCloud, YouTube or other third-party player connections.
@@ -107,8 +119,9 @@ sharing, countdown dates and automated accessibility checks. Browser emulation
 is not testing on physical phones or inside WhatsApp. Social metadata is provided,
 but WhatsApp's preview cache and actual in-app behaviour are not guaranteed.
 
-Check that the date follows the reveal, every ceremony remains visible without
-tabs, countdown expiry never displays negative values, and no soundtrack is
+Check that the date follows the reveal, every ceremony remains accessible through
+the day tabs (and all six appear without JavaScript/in print), countdown expiry
+never displays negative values, and no soundtrack is
 requested without guest action. Check actual cover-tap audio progression,
 scrolling, looping, pause/resume, remembered mute, rapid toggles and failed audio
 requests. Automated browser checks cover mobile and
@@ -122,11 +135,13 @@ The jade/gold monograms preserve that exact approved lettering, with transparent
 paper treatment. Opening artwork and Ganesh line data are independent optimised
 copies assembled in the approved ceremonial preview. The illustrations under
 `assets/inside/` are the approved original Mountain Cameo ceremony scenes,
-matching landscape and selected initials. Earlier `shankh.m4a` and
+matching landscape and selected initials. `assets/inside/cocktail-party.webp`
+is a matching replacement scene with a cocktail bar, glasses and a shaker,
+without musical instruments. Earlier `shankh.m4a` and
 `wedding-music.m4a` copies remain unused. There are no cousin-card assets.
 `social-preview.html` is the editable 1200 × 630 source;
 `assets/mountain-cameo-og.png` is its rasterised output for social clients.
-The two Latin webfonts are Cormorant Garamond and Manrope from Google Fonts,
+The Latin webfonts are Cormorant Garamond, Manrope and Great Vibes from Google Fonts,
 distributed under the SIL Open Font License; their licenses are in `assets/`.
 
 ## Music source
