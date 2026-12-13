@@ -27,6 +27,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     previousOverflow = document.body.style.overflow;
     intro.showModal();
+    intro.querySelector('#intro-title').focus({ preventScroll: true });
     document.body.style.overflow = 'hidden';
     if (!opening) opening = window.UmangAdityaOpening.create({ dialog: intro, onComplete: () => closeIntro(), onStart: () => window.UmangAdityaMusic?.startFromLotus() });
     opening.reset();

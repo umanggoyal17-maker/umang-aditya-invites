@@ -31,10 +31,10 @@
   <link rel="stylesheet" href="./mountain-cameo.css?v=cameo-20261213">
   <link rel="stylesheet" href="./inside.css?v=story-20261213">
   <link rel="stylesheet" href="./date-highlight.css?v=story-20261213">
-  <link rel="stylesheet" href="./opening.css?v=fullscreen-20261213">
+  <link rel="stylesheet" href="./opening.css?v=art-only-20261213">
   <link rel="stylesheet" href="./story.css?v=story-20261213">
   <script src="./opening.js?v=fullscreen-20261213" defer></script>
-  <script src="./invitation.js?v=every-visit-20261213" defer></script>
+  <script src="./invitation.js?v=art-only-20261213" defer></script>
   <script src="./date-highlight.js?v=story-20261213" defer></script>
   <link rel="stylesheet" href="./music.css?v=lotus-music-20261213">
   <script src="./music.js?v=lotus-music-20261213" defer></script>
@@ -227,15 +227,8 @@
   <audio id="invitation-music" src="./assets/music/bombay-summer.m4a" loop preload="none"></audio>
   <dialog class="intro" id="intro" aria-labelledby="intro-title" aria-describedby="intro-description">
     <div class="intro-shell">
-      <h2 id="intro-title" class="sr-only">Umang and Aditya's Mountain Cameo invitation</h2>
-      <p id="intro-description" class="sr-only">Tap anywhere on the full-screen cover to open the doors with soft background music. Keyboard users can activate the Open invitation button. Use the separate music button to turn sound off. The gateway clears completely before Shri Ganesha's blessing appears, followed by the invitation. The opening takes about nine seconds. You can skip it or go directly to celebrations and venues.</p>
-      <div class="intro-toolbar">
-        <button class="opening-sound" data-music-toggle type="button" aria-pressed="false" aria-label="Turn music on" title="Turn music on" hidden>
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.5"/><ellipse cx="16.5" cy="16" rx="3.5" ry="2.5"/><path data-music-slash d="M3 3l18 18"/></svg>
-          <span>Music off</span>
-        </button>
-        <button class="intro-skip" type="button" autofocus>Skip intro <span aria-hidden="true">↗</span></button>
-      </div>
+      <h2 id="intro-title" class="sr-only" tabindex="-1">Umang and Aditya's Mountain Cameo invitation</h2>
+      <p id="intro-description" class="sr-only">Tap anywhere on the artwork to open the doors with soft background music. Keyboard users can activate Open invitation, tab to Skip intro, or press Escape to skip. The gateway clears completely before Shri Ganesha's blessing appears, followed by the invitation. The opening takes about nine seconds. The music on/off button is available on the revealed invitation.</p>
       <p class="sr-only" data-music-status role="status" aria-live="polite"></p>
       <div class="opening-stage" data-opening-state="cover" role="group" aria-label="Interactive wedding invitation opening">
         <div class="opening-background opening-cold" aria-hidden="true"><picture><source media="(min-aspect-ratio: 4/3)" data-opening-srcset="./assets/mountains-desktop.webp"><img data-opening-src="./assets/opening/mountains-cold.webp" alt=""></picture></div>
@@ -264,8 +257,8 @@
         <button class="opening-start" type="button" aria-label="Tap anywhere to open the invitation with background music" aria-describedby="opening-status" disabled><span class="sr-only">Open invitation</span></button>
         <canvas class="opening-motes" aria-hidden="true"></canvas>
       </div>
-      <p id="opening-status" class="opening-status" role="status" aria-live="polite">Preparing the opening…</p>
-      <div class="intro-shortcuts"><a href="#schedule">Go to celebrations</a><span aria-hidden="true">·</span><a href="#venues">Go to venues</a></div>
+      <button class="intro-skip" type="button">Skip intro</button>
+      <p id="opening-status" class="sr-only" role="status" aria-live="polite">Preparing the opening…</p>
     </div>
   </dialog>
 </body>

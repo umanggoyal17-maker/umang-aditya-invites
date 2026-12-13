@@ -24,13 +24,18 @@ The original root redirect, `bride/`,
   the whole gateway disappears before the gold Ganesh drawing and statue appear;
   the blessing clears before the card reveal. Hard visibility boundaries prevent
   gateway/deity overlap. Skip, Escape, direct links and a replay control remain
-  available. Scenery fills the viewport rather than a narrow framed panel;
-  the gateway and blessing keep their proportions, with a wide landscape on
-  desktop. Safe-area-aware controls sit over the scene. The final reveal aligns
-  with the actual card underneath. Loading or drawing failures never block it.
+  available. Only artwork is visible during the opening: no top toolbar, music
+  icon, bottom hint or section links, and no reserved header/footer space.
+  The gateway fills the viewport height without stretching; narrow screens crop
+  its outside edges while keeping the central doors and initials visible. The
+  blessing stays centred and fits within the screen. Desktop uses a wide
+  mountain background. The final reveal aligns with the actual card underneath.
+  Loading or drawing failures never block it. Browser address/navigation bars
+  are browser UI, not part of this page and are not programmatically hidden.
   The full cover is one keyboard-accessible start button. Tapping background,
-  artwork, the decorative lotus or the instruction starts the opening, while
-  Skip, navigation and Music remain separate controls and never trigger it.
+  artwork or the decorative lotus starts the opening. Escape skips; a Skip
+  button is available to keyboard/screen-reader users and appears only when
+  keyboard-focused. The small music button remains on the revealed invitation.
   The lotus appears on every normal visit and reload, including browser-history
   restores and the `#invitation` cover link. There is no remembered intro-seen
   flag; old stored flags are ignored. Direct section links still bypass it.
