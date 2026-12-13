@@ -1,0 +1,65 @@
+#mountain-cameo-inside { --inside-paper: #faf5e9; --inside-ink: #354f38; --inside-muted: #56634c; --inside-gold: #82632e; --inside-line: #d7c59c; --inside-sage: #e9eddf; --inside-art-size: 230px; padding: 0; }
+#mountain-cameo-inside, #mountain-cameo-inside * { box-sizing: border-box; }
+#mountain-cameo-inside [hidden] { display: none !important; }
+#mountain-cameo-inside .inside-product { width: min(100%, 430px); margin: 0 auto; padding: 14px; color-scheme: light; color: var(--inside-ink); background: var(--inside-paper); font: 400 14px/1.7 "Cameo Inside Sans", sans-serif; }
+#mountain-cameo-inside .inside-product p, #mountain-cameo-inside .inside-product h2, #mountain-cameo-inside .inside-product h3 { margin: 0; }
+#mountain-cameo-inside .inside-product button, #mountain-cameo-inside .inside-product a { font: inherit; }
+#mountain-cameo-inside .inside-brand { display: flex; justify-content: center; align-items: center; gap: 18px; min-height: 65px; margin: 0 0 14px; }
+#mountain-cameo-inside .inside-brand img { display: block; width: 85px; height: 48px; object-fit: contain; }
+#mountain-cameo-inside .inside-brand p { font-size: 11px; letter-spacing: 2px; }
+#mountain-cameo-inside .inside-brand span { display: block; margin-top: 3px; font-size: 11px; letter-spacing: 1px; color: var(--inside-muted); }
+#mountain-cameo-inside .inside-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+#mountain-cameo-inside .inside-nav button, #mountain-cameo-inside .inside-days button { min-height: 44px; padding: 9px 10px; border: 1px solid var(--inside-line); border-radius: 24px; color: var(--inside-ink); background: var(--inside-paper); font-size: 12px; }
+#mountain-cameo-inside .inside-nav button[aria-pressed="true"], #mountain-cameo-inside .inside-days button[aria-pressed="true"] { background: var(--inside-ink); border-color: var(--inside-ink); color: var(--inside-paper); }
+#mountain-cameo-inside .inside-leaf { position: relative; overflow: hidden; border: 1px solid var(--inside-line); border-radius: 42% 42% 3px 3px / 60px 60px 3px 3px; background: var(--inside-paper); text-align: center; }
+#mountain-cameo-inside .inside-leaf-body { padding: 38px 24px 24px; }
+#mountain-cameo-inside .inside-eyebrow { color: var(--inside-gold); font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; }
+#mountain-cameo-inside .inside-product h2 { margin-top: 10px; font: 500 36px/1.05 "Cameo Inside Serif", Georgia, serif; }
+#mountain-cameo-inside .inside-product h3 { font: 500 32px/1.1 "Cameo Inside Serif", Georgia, serif; }
+#mountain-cameo-inside .inside-subtitle { max-width: 290px; margin: 16px auto 0 !important; color: var(--inside-muted); font-size: 13px; }
+#mountain-cameo-inside .inside-family { margin-top: 28px; }
+#mountain-cameo-inside .inside-family h3 { margin-top: 7px; font-size: 36px; }
+#mountain-cameo-inside .inside-relationship { margin-top: 13px !important; color: var(--inside-muted); font-size: 12px; }
+#mountain-cameo-inside .inside-relatives { margin-top: 3px !important; font-size: 13px; font-weight: 500; }
+#mountain-cameo-inside .inside-grandparents { margin-top: 10px !important; color: var(--inside-muted); font-size: 12px; }
+#mountain-cameo-inside .inside-join { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 22px auto -7px; color: var(--inside-gold); font: italic 400 23px/1 "Cameo Inside Serif", Georgia, serif; }
+#mountain-cameo-inside .inside-join::before, #mountain-cameo-inside .inside-join::after { content: ""; width: 52px; height: 1px; background: var(--inside-line); }
+#mountain-cameo-inside .inside-landscape { display: block; width: 100%; height: auto; margin: -8px 0 0; mask-image: linear-gradient(transparent, black 17%); -webkit-mask-image: linear-gradient(transparent, black 17%); }
+#mountain-cameo-inside .inside-endnote { padding: 12px 16px 22px; color: var(--inside-gold); font-size: 11px; letter-spacing: 1px; }
+#mountain-cameo-inside .inside-days { display: flex; justify-content: center; gap: 8px; margin: 23px 0 12px; }
+#mountain-cameo-inside .inside-days button { min-width: 82px; }
+#mountain-cameo-inside .inside-day-heading { margin-bottom: 14px; color: var(--inside-muted); font-size: 12px; }
+#mountain-cameo-inside .inside-event { padding: 0 0 28px; }
+#mountain-cameo-inside .inside-event + .inside-event { padding-top: 24px; border-top: 1px solid var(--inside-line); }
+#mountain-cameo-inside .inside-event-art { display: block; width: min(100%, var(--inside-art-size)); height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto 14px; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent), linear-gradient(transparent, black 6%, black 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent), linear-gradient(transparent, black 6%, black 92%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
+#mountain-cameo-inside .inside-hindi { margin: 8px 0 0 !important; color: var(--inside-gold); font: 400 17px/1.4 Georgia, serif; }
+#mountain-cameo-inside .inside-event-time { margin-top: 14px !important; color: var(--inside-gold); font-size: 13px; font-weight: 500; }
+#mountain-cameo-inside .inside-event-description { margin-top: 10px !important; color: var(--inside-muted); font-size: 13px; }
+#mountain-cameo-inside .inside-event-venue { margin-top: 8px !important; font-size: 13px; }
+#mountain-cameo-inside .inside-poetic { margin-top: 12px !important; font: italic 400 24px/1.2 "Cameo Inside Serif", Georgia, serif; color: var(--inside-gold); }
+#mountain-cameo-inside .inside-day-note { color: var(--inside-muted); font-size: 11px; }
+#mountain-cameo-inside .inside-venue { padding: 25px 0; }
+#mountain-cameo-inside .inside-venue + .inside-venue { border-top: 1px solid var(--inside-line); }
+#mountain-cameo-inside .inside-venue h3 { margin-top: 10px; font-size: 29px; }
+#mountain-cameo-inside .inside-venue address { margin-top: 13px; color: var(--inside-muted); font-size: 13px; font-style: normal; line-height: 1.8; overflow-wrap: anywhere; }
+#mountain-cameo-inside .inside-action { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 44px; margin-top: 17px; padding: 10px 20px; border: 1px solid var(--inside-line); border-radius: 24px; background: var(--inside-paper); color: var(--inside-ink); font-size: 12px !important; text-decoration: none; }
+#mountain-cameo-inside .inside-action:hover { background: var(--inside-sage); }
+#mountain-cameo-inside .inside-action-primary { background: var(--inside-ink); border-color: var(--inside-ink); color: var(--inside-paper); }
+#mountain-cameo-inside .inside-action-primary:hover { background: var(--inside-muted); }
+#mountain-cameo-inside .inside-closing { padding-top: 52px; padding-bottom: 40px; }
+#mountain-cameo-inside .inside-closing-mark { width: 164px; height: 92px; object-fit: contain; display: block; margin: 0 auto 24px; }
+#mountain-cameo-inside .inside-closing h2 { margin-top: 20px; font-size: 39px; }
+#mountain-cameo-inside .inside-closing .inside-subtitle { margin-top: 22px !important; }
+#mountain-cameo-inside .inside-families-signature { margin-top: 23px !important; font: italic 400 23px/1.3 "Cameo Inside Serif", Georgia, serif; }
+#mountain-cameo-inside .inside-hashtag { margin-top: 14px !important; color: var(--inside-gold); font-size: 12px; }
+#mountain-cameo-inside .inside-product-footer { padding: 18px 4px 4px; text-align: center; color: var(--inside-muted); font-size: 11px; letter-spacing: 1.5px; }
+#mountain-cameo-inside[data-hindi="false"] .inside-hindi { display: none; }
+@media (max-width: 360px) {
+  #mountain-cameo-inside .inside-product { padding: 9px; }
+  #mountain-cameo-inside .inside-leaf-body { padding-inline: 18px; }
+  #mountain-cameo-inside .inside-nav { gap: 4px; }
+  #mountain-cameo-inside .inside-nav button { padding-inline: 9px; font-size: 11px; }
+  #mountain-cameo-inside .inside-product h2 { font-size: 33px; }
+  #mountain-cameo-inside .inside-family h3 { font-size: 33px; }
+  #mountain-cameo-inside .inside-eyebrow { letter-spacing: 1px; }
+}

@@ -1,0 +1,80 @@
+@font-face { font-family: "Cameo Inside Serif"; src: url("./assets/cormorant-garamond-latin.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Cameo Inside Sans"; src: url("./assets/manrope-latin.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+html { background: #faf5e9; }
+body { margin: 0; background: #faf5e9; }
+.site-header { padding-inline: 14px; }
+.brand > span { display: none; }
+.brand img { width: 64px; height: 38px; }
+nav { gap: 16px; }
+nav > a { font-size: 12px; }
+.sound-toggle { width: 44px; min-width: 44px; padding: 10px; }
+.sound-toggle > span { display: none; }
+.hero { padding-bottom: 36px; }
+.hero-live-date { flex-direction: column; gap: 4px; font-size: 26px; }
+.countdown-strip { flex-direction: column; gap: 9px; padding: 24px 14px; text-align: center; }
+.countdown-strip .eyebrow { font-size: 10px; }
+.countdown-note { display: none; }
+#mountain-cameo-inside { --inside-art-size: 260px; margin-top: 30px; }
+#mountain-cameo-inside .inside-product { width: calc(100% - 28px); padding: 0; max-width: 402px; margin: 0 auto 14px; border: 1px solid var(--inside-line); }
+#mountain-cameo-inside .inside-leaf { border: 0; border-radius: 0; }
+#mountain-cameo-inside .inside-leaf + .inside-leaf { border-top: 1px solid var(--inside-line); }
+#mountain-cameo-inside .inside-leaf-body { padding: 44px 22px 26px; }
+#mountain-cameo-inside .inside-product h2 { font-size: 35px; }
+#mountain-cameo-inside .inside-family h3 { font-size: 35px; }
+#mountain-cameo-inside .inside-subtitle { margin-top: 15px !important; }
+#mountain-cameo-inside .inside-day-heading { display: block; margin: 24px 0 18px; color: var(--inside-gold); font: 500 23px/1.25 "Cameo Inside Serif", Georgia, serif; }
+#mountain-cameo-inside [data-inside-programme] + [data-inside-programme] { border-top: 1px solid var(--inside-line); padding-top: 10px; margin-top: 8px; }
+#mountain-cameo-inside .inside-event { padding-bottom: 28px; }
+#mountain-cameo-inside .inside-event-art { margin-bottom: 16px; }
+#mountain-cameo-inside .inside-event + .inside-event { padding-top: 25px; }
+#mountain-cameo-inside .inside-venue { padding-block: 23px; }
+#mountain-cameo-inside .inside-closing { padding-top: 46px; }
+#mountain-cameo-inside .inside-closing h2 { font-size: 39px; }
+#mountain-cameo-inside .inside-closing .inside-subtitle { margin-top: 22px !important; }
+#mountain-cameo-inside .inside-product-footer { padding: 23px 10px; border-top: 1px solid var(--inside-line); font-size: 10px; }
+#mountain-cameo-inside .inside-replay { display: block; min-height: 44px; padding: 8px 12px; margin: 0 auto 20px; border: 0; background: transparent; color: var(--inside-ink); font: 12px var(--sans); text-decoration: underline; text-underline-offset: 4px; }
+#schedule, #venues { scroll-margin-top: 96px; }
+@media (max-width: 360px) {
+  .site-header { padding-inline: 12px; }
+  .brand img { width: 54px; }
+  nav { gap: 12px; }
+  #mountain-cameo-inside .inside-product { width: calc(100% - 20px); }
+  #mountain-cameo-inside .inside-leaf-body { padding-inline: 18px; }
+  #mountain-cameo-inside .inside-product h2, #mountain-cameo-inside .inside-family h3 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.hero { padding-bottom: 6px; }
+.site-header { background: #faf5e9; }
+#cameo-date-highlight { scroll-margin-top: 94px; }
+#cameo-date-highlight .date-stage { padding-block: 10px; }
+
+#mountain-cameo-inside .inside-utilities { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 0 16px 20px; }
+#mountain-cameo-inside .inside-utilities .inside-replay { margin: 0; }
+#mountain-cameo-inside .share-status { padding-inline: 20px; font-size: 12px; }
+#mountain-cameo-inside .share-status:not(:empty) { padding-bottom: 20px; }
+#mountain-cameo-inside .inside-product-footer a { display: block; width: fit-content; min-height: 44px; margin: 6px auto 0; padding: 10px; letter-spacing: 0; text-underline-offset: 4px; }
+.intro-toolbar { justify-content: flex-end; }
+@media (min-width: 761px) {
+  .site-header { padding-inline: max(32px, calc((100% - 1120px) / 2)); }
+  .brand > span { display: inline; }
+  .brand img { width: 80px; height: 45px; }
+  nav { gap: 28px; }
+  nav > a { font-size: 13px; }
+  .hero { padding-bottom: 18px; }
+  #cameo-date-highlight .date-stage { width: min(100%, 560px); padding-inline: 0; }
+  #cameo-date-highlight .date-composition { padding-top: 48px; }
+  #mountain-cameo-inside { margin-top: 38px; }
+  #mountain-cameo-inside .inside-product { width: calc(100% - 48px); max-width: 560px; }
+  #mountain-cameo-inside .inside-leaf-body { padding: 52px 48px 34px; }
+  #mountain-cameo-inside .inside-product h2 { font-size: 42px; }
+  #mountain-cameo-inside .inside-family h3 { font-size: 40px; }
+  #mountain-cameo-inside .inside-subtitle { max-width: 360px; }
+}
+@media print {
+  body { background: white; }
+  #mountain-cameo-inside .inside-product { max-width: 100%; border: 0; }
+  #mountain-cameo-inside .inside-leaf { overflow: visible; }
+  #mountain-cameo-inside .inside-event, #mountain-cameo-inside .inside-venue { break-inside: avoid; }
+  #mountain-cameo-inside .inside-utilities, #mountain-cameo-inside .share-status, #mountain-cameo-inside .inside-product-footer a, #cameo-date-highlight .date-calendar, #cameo-date-highlight [role="timer"], #cameo-date-highlight .date-countdown-heading, #cameo-date-highlight .date-target { display: none !important; }
+}

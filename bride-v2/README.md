@@ -7,7 +7,7 @@ framework, server, analytics, external fonts, or backend is required.
 
 Every new file lives in `bride-v2/`. This version does not import the original
 invitation's code or shared styles and does not write to its local-storage keys.
-It registers no service worker. All artwork and music are self-hosted copies.
+It registers no service worker. All artwork is self-hosted.
 The original root redirect, `bride/`,
 `bride-wedding-day/`, and `nimantran-assets/` are unchanged.
 
@@ -28,14 +28,19 @@ The original root redirect, `bride/`,
   preferences. Reduced-motion visitors see the static card, including on replay.
   If storage is blocked, the site still works but cannot remember
   a visit after closing the browser. No JavaScript means no intro or content gate.
+- A continuous illustrated invitation: the reveal leads to an oversized wedding
+  date and four-part live countdown, family blessings, all six ceremonies,
+  directions and a matching closing. Mobile follows the approved preview;
+  desktop uses a wider, centred keepsake layout.
 - Full schedule, families, and directions in the initial HTML, even without JS.
 - Accurate ceremony names, original timings in IST, and explicit unknown Mehndi
   timing. Laavan retains its original 9:15 PM data and its corrected poetic title.
-- Optional music (off by default), lazy-loaded only when requested. A remembered
-  music preference still requires a user gesture; rejected autoplay is handled.
-  The optional opening shankh plays only after a user gesture with music enabled.
+- Music is omitted from this update. There is no YouTube player, silent music
+  button, autoplay or new soundtrack download; earlier audio assets are unused.
 - An all-day wedding-date calendar download with the exact evening schedule in
-  its description, native sharing/copy fallback, and a date-aware countdown.
+  its description, native sharing/copy fallback, and a date-aware countdown to
+  18 January 2027 at 7:00 PM IST. It refreshes each second while the page is
+  visible and resumes after returning from another tab or browser history.
 - Responsive desktop/mobile layouts, visible keyboard focus, reduced motion,
   print styles, and no text-hiding scroll animations.
 - Personal Open Graph/Twitter metadata; no commercial Product/Offer schema.
@@ -69,23 +74,26 @@ publication until the Pages deployment and a fresh HTTP check succeed.
 
 Validate responsive layouts at 320–1920 CSS pixels in Chrome and WebKit,
 the lotus/skip/replay keyboard flows, frame-by-frame gateway/blessing separation,
-reduced motion, blocked storage, disabled JavaScript, calendar, maps, music,
+reduced motion, blocked storage, disabled JavaScript, calendar, maps,
 sharing, countdown dates and automated accessibility checks. Browser emulation
 is not testing on physical phones or inside WhatsApp. Social metadata is provided,
 but WhatsApp's preview cache and actual in-app behaviour are not guaranteed.
 
-The local suite passed 37 checks for this redesign, including zero simultaneous
-gateway/blessing frames across 486 samples and zero automated WCAG AA violations
-on the desktop, mobile and opening views. Screenshots were visually reviewed.
+Check that the date follows the reveal, every ceremony remains visible without
+tabs, countdown expiry never displays negative values, and no soundtrack is
+requested. Automated browser checks and screenshot review cover mobile and
+desktop, including gateway/blessing separation and WCAG AA checks.
 
 ## Assets
 
 `assets/mountain-cameo-art.webp` preserves the selected, original generated
 Mountain Cameo concept; CSS crops its right-hand card without changing the design.
 The jade/gold monograms preserve that exact approved lettering, with transparent
-paper treatment. Opening artwork, Ganesh line data, shankh and `wedding-music.m4a`
-are independent optimised copies of the invitation's existing artwork/audio,
-as assembled in the approved ceremonial preview. There are no cousin-card assets.
+paper treatment. Opening artwork and Ganesh line data are independent optimised
+copies assembled in the approved ceremonial preview. The illustrations under
+`assets/inside/` are the approved original Mountain Cameo ceremony scenes,
+matching landscape and selected initials. Earlier `shankh.m4a` and
+`wedding-music.m4a` copies remain unused. There are no cousin-card assets.
 `social-preview.html` is the editable 1200 × 630 source;
 `assets/mountain-cameo-og.png` is its rasterised output for social clients.
 The two Latin webfonts are Cormorant Garamond and Manrope from Google Fonts,

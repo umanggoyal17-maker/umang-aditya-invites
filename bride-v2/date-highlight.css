@@ -1,0 +1,33 @@
+@font-face { font-family: "Date Cameo Serif"; src: url("./assets/cormorant-garamond-latin.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Date Cameo Sans"; src: url("./assets/manrope-latin.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+#cameo-date-highlight { --date-paper: #faf5e9; --date-ink: #354f38; --date-gold: #82632e; --date-line: #d7c59c; --date-muted: #56634c; --date-emphasis: 144px; }
+#cameo-date-highlight, #cameo-date-highlight * { box-sizing: border-box; }
+#cameo-date-highlight [hidden] { display: none !important; }
+#cameo-date-highlight .date-stage { width: min(100%, 430px); margin: 0 auto; padding: 18px 14px; color-scheme: light; background: var(--date-paper); color: var(--date-ink); font: 400 14px/1.6 "Date Cameo Sans", sans-serif; }
+#cameo-date-highlight .date-keepsake { overflow: hidden; border: 1px solid var(--date-line); border-radius: 45% 45% 3px 3px / 58px 58px 3px 3px; text-align: center; background: var(--date-paper); }
+#cameo-date-highlight .date-composition { padding: 39px 20px 0; }
+#cameo-date-highlight .date-composition p, #cameo-date-highlight .date-composition h2, #cameo-date-highlight .date-composition h3, #cameo-date-highlight .date-composition dl, #cameo-date-highlight .date-composition dt, #cameo-date-highlight .date-composition dd { margin: 0; }
+#cameo-date-highlight .date-names { color: var(--date-gold); font-size: 11px; letter-spacing: 2.8px; }
+#cameo-date-highlight h2.date-title { margin-top: 13px; font: italic 400 38px/1.05 "Date Cameo Serif", Georgia, serif; }
+#cameo-date-highlight .date-wedding { display: block; margin-top: 17px; }
+#cameo-date-highlight .date-day { display: block; font: 500 var(--date-emphasis)/.87 "Date Cameo Serif", Georgia, serif; color: var(--date-gold); letter-spacing: -4px; }
+#cameo-date-highlight .date-month { display: block; margin-top: 12px; font: 500 24px/1.15 "Date Cameo Serif", Georgia, serif; letter-spacing: 2.8px; }
+#cameo-date-highlight .date-place { margin-top: 13px !important; color: var(--date-muted); font-size: 12px; letter-spacing: .7px; }
+#cameo-date-highlight .date-rule { display: block; width: 60px; height: 1px; margin: 23px auto 20px; background: var(--date-line); }
+#cameo-date-highlight h3.date-countdown-heading { font: italic 400 27px/1.2 "Date Cameo Serif", Georgia, serif; }
+#cameo-date-highlight .date-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 340px; margin: 17px auto 0 !important; }
+#cameo-date-highlight .date-unit { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 4px; }
+#cameo-date-highlight .date-unit + .date-unit { border-left: 1px solid var(--date-line); }
+#cameo-date-highlight .date-unit dt { order: 2; color: var(--date-muted); font-size: 11px; letter-spacing: .7px; text-transform: uppercase; }
+#cameo-date-highlight .date-unit dd { order: 1; min-width: 2ch; font: 500 44px/1 "Date Cameo Serif", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+#cameo-date-highlight .date-target { margin-top: 18px !important; color: var(--date-muted); font-size: 11px; }
+#cameo-date-highlight .date-calendar { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; margin-top: 20px; padding: 10px 22px; border: 1px solid var(--date-ink); border-radius: 24px; background: var(--date-ink); color: var(--date-paper); font-size: 12px; text-decoration: none; }
+#cameo-date-highlight .date-calendar:hover { background: var(--date-muted); }
+#cameo-date-highlight .date-landscape { display: block; width: 100%; height: auto; margin-top: 14px; mask-image: linear-gradient(transparent, black 18%); -webkit-mask-image: linear-gradient(transparent, black 18%); }
+@media (max-width: 360px) {
+  #cameo-date-highlight .date-stage { padding: 12px 9px; }
+  #cameo-date-highlight .date-composition { padding-inline: 14px; }
+  #cameo-date-highlight .date-unit dd { font-size: 38px; }
+  #cameo-date-highlight .date-unit dt { font-size: 11px; letter-spacing: 0; }
+  #cameo-date-highlight .date-month { font-size: 23px; letter-spacing: 2px; }
+}

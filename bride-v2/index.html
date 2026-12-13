@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#234b40">
+  <meta name="theme-color" content="#faf5e9">
   <meta name="description" content="With the blessings of our families, join Umang Goyal and Aditya Arora for their wedding celebrations, 16–18 January 2027 in Faridabad.">
   <title>Umang &amp; Aditya | Mountain Cameo Wedding Invitation</title>
   <link rel="canonical" href="https://umanggoyal17-maker.github.io/umang-aditya-invites/bride-v2/">
@@ -29,9 +29,13 @@
   <link rel="preload" href="./assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=cameo-20261213">
   <link rel="stylesheet" href="./mountain-cameo.css?v=cameo-20261213">
+  <link rel="stylesheet" href="./inside.css?v=story-20261213">
+  <link rel="stylesheet" href="./date-highlight.css?v=story-20261213">
   <link rel="stylesheet" href="./opening.css?v=cameo-20261213">
+  <link rel="stylesheet" href="./story.css?v=story-20261213">
   <script src="./opening.js?v=cameo-20261213" defer></script>
-  <script src="./invitation.js?v=cameo-20261213" defer></script>
+  <script src="./invitation.js?v=story-20261213" defer></script>
+  <script src="./date-highlight.js?v=story-20261213" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#schedule">Skip to the celebrations</a>
@@ -43,168 +47,181 @@
     <nav aria-label="Invitation navigation">
       <a href="#schedule">Celebrations</a>
       <a href="#venues">Venues</a>
-      <button class="sound-toggle" data-sound-toggle type="button" aria-pressed="false" hidden>
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.5"/><ellipse cx="16.5" cy="16" rx="3.5" ry="2.5"/></svg>
-        <span>Music off</span>
-      </button>
     </nav>
   </header>
-
   <main>
     <section class="hero" id="invitation" aria-labelledby="couple-names" tabindex="-1">
       <h1 id="couple-names" class="sr-only">Umang Goyal weds Aditya Arora</h1>
-      <a class="hero-cameo cameo-art" href="#schedule" aria-label="Open our invitation and explore the celebrations">
+      <a class="hero-cameo cameo-art" href="#cameo-date-highlight" aria-label="View our wedding date and live countdown">
         <img src="./assets/mountain-cameo-art.webp" alt="" width="1536" height="1024" fetchpriority="high">
       </a>
-      <div class="hero-details">
-        <p class="hero-live-date"><time datetime="2027-01-18">Monday, 18 January 2027</time><span>Faridabad, Haryana</span></p>
-        <p class="hero-live-note">With the blessings of our elders, we invite you to celebrate with us.</p>
-        <a class="button button-primary" href="#schedule">Explore the celebrations <span aria-hidden="true">↓</span></a>
-        <a class="calendar-link" href="./wedding-date.ics" download>Save the wedding date <span aria-hidden="true">↗</span></a>
-      </div>
     </section>
 
-    <div class="countdown-strip" aria-label="Wedding date">
-      <span class="eyebrow">The beginning of our forever</span>
-      <p id="countdown">18 January 2027 <span aria-hidden="true">·</span> Faridabad</p>
-      <span class="countdown-note">We can't wait to celebrate with you.</span>
-    </div>
-
-    <section class="section family-section" aria-labelledby="family-heading">
-      <div class="section-heading">
-        <p class="eyebrow">Rooted in blessings</p>
-        <h2 id="family-heading">Two families. One beautiful beginning.</h2>
-        <p>With the blessings of our elders, we request the pleasure<br class="desktop-break"> of your company at our wedding.</p>
+<section id="cameo-date-highlight" tabindex="-1" aria-label="Wedding date and live countdown">
+  <div class="date-stage" aria-label="Mountain Cameo wedding date and live countdown">
+    <section class="date-keepsake" aria-labelledby="date-cameo-title">
+      <div class="date-composition">
+        <p class="date-names">UMANG · ADITYA</p>
+        <h2 class="date-title" id="date-cameo-title">Save the date</h2>
+        <time class="date-wedding" datetime="2027-01-18"><span class="date-day">18</span><span class="date-month">JANUARY 2027</span></time>
+        <p class="date-place">Monday · Faridabad, Haryana</p>
+        <span class="date-rule" aria-hidden="true"></span>
+        <h3 class="date-countdown-heading">Our forever begins in</h3>
+        <div role="timer" hidden aria-label="Time remaining until the wedding evening on 18 January 2027 at 7 PM Indian Standard Time" aria-live="off">
+        <dl class="date-clock">
+          <div class="date-unit"><dt>Days</dt><dd data-date-unit="days">00</dd></div>
+          <div class="date-unit"><dt>Hours</dt><dd data-date-unit="hours">00</dd></div>
+          <div class="date-unit"><dt>Minutes</dt><dd data-date-unit="minutes">00</dd></div>
+          <div class="date-unit"><dt>Seconds</dt><dd data-date-unit="seconds">00</dd></div>
+        </dl>
+        </div>
+        <p class="date-target">Wedding evening · 7:00 PM IST</p>
+        <a class="date-calendar" href="./wedding-date.ics" download="Umang-Aditya-wedding.ics" aria-label="Save Umang and Aditya’s wedding date to your calendar">Save to calendar <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="families">
-        <div class="family">
-          <p class="eyebrow">The bride</p>
+      <img src="./assets/inside/couple-landscape.webp" class="date-landscape" alt="" width="590" height="235" loading="lazy" decoding="async">
+    </section>
+  </div>
+</section>
+<div id="mountain-cameo-inside">
+  <div class="inside-product" aria-label="Mountain Cameo invitation, inside pages">
+    <section class="inside-leaf" id="cameo-inside-invitation" data-inside-page="invitation" aria-labelledby="cameo-inside-family-title">
+      <div class="inside-leaf-body">
+        <p class="inside-eyebrow">With the blessings of our elders</p>
+        <h2 id="cameo-inside-family-title">Two families.<br>One beautiful beginning.</h2>
+        <p class="inside-subtitle">We request the pleasure of your company<br>at the wedding of</p>
+        <div class="inside-family">
+          <p class="inside-eyebrow">The bride</p>
           <h3>Umang Goyal</h3>
-          <p>Daughter of<br><strong>Mrs. Gunjan Goyal &amp; Mr. Ravi Goyal</strong></p>
-          <p>Granddaughter of<br><strong>Late O.P. Goel &amp; Late Rajrani Goel</strong></p>
+          <p class="inside-relationship">Daughter of</p>
+          <p class="inside-relatives">Mrs. Gunjan Goyal &amp; Mr. Ravi Goyal</p>
+          <p class="inside-grandparents">Granddaughter of<br>Late O.P. Goel &amp; Late Rajrani Goel</p>
         </div>
-        <span class="family-amp" aria-hidden="true">&amp;</span>
-        <div class="family">
-          <p class="eyebrow">The groom</p>
+        <div class="inside-join" aria-hidden="true">weds</div>
+        <div class="inside-family">
+          <p class="inside-eyebrow">The groom</p>
           <h3>Aditya Arora</h3>
-          <p>Son of<br><strong>Mrs. Rashmi Arora &amp; Mr. Rajiv Arora</strong></p>
-          <p>Grandson of<br><strong>Late Kewal Krishan &amp; Late Promila Arora</strong></p>
+          <p class="inside-relationship">Son of</p>
+          <p class="inside-relatives">Mrs. Rashmi Arora &amp; Mr. Rajiv Arora</p>
+          <p class="inside-grandparents">Grandson of<br>Late Kewal Krishan &amp; Late Promila Arora</p>
         </div>
       </div>
+      <img class="inside-landscape" data-inside-art="landscape" src="./assets/inside/couple-landscape.webp" alt="" width="590" height="235" loading="lazy" decoding="async">
+      <p class="inside-endnote">18 JANUARY 2027 · FARIDABAD</p>
     </section>
-
-    <section class="section schedule-section" id="schedule" aria-labelledby="schedule-heading" tabindex="-1">
-      <div class="section-heading">
-        <p class="eyebrow">Three days. Countless memories.</p>
-        <h2 id="schedule-heading">The celebrations</h2>
-        <p>Come for the rituals. Stay for the memories.</p>
-        <p class="timezone-note">16–18 January 2027 · All times are Indian Standard Time (IST).</p>
-      </div>
-      <div class="schedule-grid">
-        <article class="day-card">
-          <header class="day-heading"><span class="day-number">16</span><div><p>JANUARY 2027</p><h3>Saturday</h3></div><span class="day-symbol" aria-hidden="true">✧</span></header>
-          <div class="ceremony">
-            <p class="ceremony-time">Time to be shared separately</p>
-            <h4>Mehndi Ceremony</h4>
-            <p class="ceremony-local" lang="hi">मेहंदी</p>
-            <p class="ceremony-description">The first colour of our celebration.</p>
-            <a class="venue-link" href="#venue-home">Bride’s home <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="day-footnote">The celebrations begin with family, warmth and a little mehndi.</p>
-        </article>
-        <article class="day-card">
-          <header class="day-heading"><span class="day-number">17</span><div><p>JANUARY 2027</p><h3>Sunday</h3></div><span class="day-symbol" aria-hidden="true">☼</span></header>
-          <div class="ceremony">
-            <p class="ceremony-time"><time datetime="2027-01-17T11:15:00+05:30">11:15 AM</time></p>
-            <h4>Haldi Ceremony</h4>
-            <p class="ceremony-local" lang="hi">हल्दी</p>
-            <p class="ceremony-description">A little sunshine. A whole lot of love.</p>
-            <a class="venue-link" href="#venue-home">Bride’s home <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="ceremony">
-            <p class="ceremony-time"><time datetime="2027-01-17T19:00:00+05:30">7:00 PM</time></p>
-            <h4>Cocktail Evening</h4>
-            <p class="ceremony-description">An evening of music, laughter and togetherness.</p>
-            <a class="venue-link" href="#venue-hotel">Delite Sarovar Portico <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="day-card wedding-card">
-          <header class="day-heading"><span class="day-number">18</span><div><p>JANUARY 2027</p><h3>Monday</h3></div><span class="day-symbol" aria-hidden="true">♡</span></header>
-          <div class="ceremony">
-            <p class="ceremony-time"><time datetime="2027-01-18T19:00:00+05:30">7:00 PM</time></p>
-            <h4>Baraat Arrival</h4>
-            <a class="venue-link" href="#venue-wedding">The Swaram by SK <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="ceremony">
-            <p class="ceremony-time"><time datetime="2027-01-18T20:15:00+05:30">8:15 PM</time></p>
-            <h4>Jaimala Ceremony</h4>
-            <a class="venue-link" href="#venue-wedding">The Swaram by SK <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="ceremony">
-            <p class="ceremony-time"><time datetime="2027-01-18T21:15:00+05:30">9:15 PM</time></p>
-            <h4>Laavan</h4>
-            <p class="poetic-line">Taaron Ki Chhaon Mein</p>
-            <a class="venue-link" href="#venue-wedding">The Swaram by SK <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
+    <section class="inside-leaf" id="schedule" tabindex="-1" data-inside-page="celebrations" aria-labelledby="schedule-title">
+      <div class="inside-leaf-body">
+        <p class="inside-eyebrow">Three days. Countless memories.</p>
+        <h2 id="schedule-title">The celebrations</h2>
+        <p class="inside-subtitle">Come for the rituals.<br>Stay for the memories.</p>
+        <div id="cameo-inside-day-16" data-inside-programme="16" aria-label="Saturday 16 January 2027">
+          <p class="inside-day-heading">Saturday · 16 January 2027</p>
+          <article class="inside-event" aria-labelledby="cameo-inside-mehndi">
+            <img class="inside-event-art" data-inside-art="mehndi" src="./assets/inside/mehndi.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <h3 id="cameo-inside-mehndi">Mehndi Ceremony</h3>
+            <p class="inside-hindi" lang="hi">मेहंदी</p>
+            <p class="inside-event-time">Time to be shared separately</p>
+            <p class="inside-event-description">The first colour of our celebration.</p>
+            <p class="inside-event-venue">Bride’s home · Faridabad</p>
+          </article>
+        </div>
+        <div id="cameo-inside-day-17" data-inside-programme="17" aria-label="Sunday 17 January 2027">
+          <p class="inside-day-heading">Sunday · 17 January 2027</p>
+          <article class="inside-event" aria-labelledby="cameo-inside-haldi">
+            <img class="inside-event-art" data-inside-art="haldi" src="./assets/inside/haldi.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <h3 id="cameo-inside-haldi">Haldi Ceremony</h3>
+            <p class="inside-hindi" lang="hi">हल्दी</p>
+            <p class="inside-event-time"><time datetime="2027-01-17T11:15:00+05:30">11:15 AM</time></p>
+            <p class="inside-event-description">A little sunshine. A whole lot of love.</p>
+            <p class="inside-event-venue">Bride’s home · Faridabad</p>
+          </article>
+          <article class="inside-event" aria-labelledby="cameo-inside-cocktail">
+            <img class="inside-event-art" data-inside-art="cocktail" src="./assets/inside/cocktail.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <h3 id="cameo-inside-cocktail">Cocktail Evening</h3>
+            <p class="inside-event-time"><time datetime="2027-01-17T19:00:00+05:30">7:00 PM</time></p>
+            <p class="inside-event-description">An evening of music, laughter<br>and togetherness.</p>
+            <p class="inside-event-venue">Delite Sarovar Portico · Faridabad</p>
+          </article>
+        </div>
+        <div id="cameo-inside-day-18" data-inside-programme="18" aria-label="Monday 18 January 2027">
+          <p class="inside-day-heading">Monday · 18 January 2027</p>
+          <article class="inside-event" aria-labelledby="cameo-inside-baraat">
+            <img class="inside-event-art" data-inside-art="baraat" src="./assets/inside/baraat.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <h3 id="cameo-inside-baraat">Baraat Arrival</h3>
+            <p class="inside-hindi" lang="hi">बारात</p>
+            <p class="inside-event-time"><time datetime="2027-01-18T19:00:00+05:30">7:00 PM</time></p>
+            <p class="inside-event-venue">The Swaram by SK · Faridabad</p>
+          </article>
+          <article class="inside-event" aria-labelledby="cameo-inside-jaimala">
+            <img class="inside-event-art" data-inside-art="jaimala" src="./assets/inside/jaimala.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <h3 id="cameo-inside-jaimala">Jaimala Ceremony</h3>
+            <p class="inside-hindi" lang="hi">जयमाला</p>
+            <p class="inside-event-time"><time datetime="2027-01-18T20:15:00+05:30">8:15 PM</time></p>
+            <p class="inside-event-venue">The Swaram by SK · Faridabad</p>
+          </article>
+          <article class="inside-event" aria-labelledby="cameo-inside-laavan">
+            <img class="inside-event-art" data-inside-art="laavan" src="./assets/inside/laavan.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <h3 id="cameo-inside-laavan">Laavan</h3>
+            <p class="inside-hindi" lang="hi">लावां</p>
+            <p class="inside-poetic">Taaron Ki Chhaon Mein</p>
+            <p class="inside-event-time"><time datetime="2027-01-18T21:15:00+05:30">9:15 PM</time></p>
+            <p class="inside-event-venue">The Swaram by SK · Faridabad</p>
+          </article>
+        </div>
+        <p class="inside-day-note">All times are Indian Standard Time (IST).</p>
       </div>
     </section>
-
-    <section class="blessing-panel" aria-label="Our wedding invitation">
-      <img src="./assets/marble-arch.webp" alt="" width="180" height="226" loading="lazy">
-      <div><p class="eyebrow">Surrounded by love, blessed by you</p><p class="blessing-quote">Some moments become memories.<br>Some people make them unforgettable.</p><p>We would love for you to be a part of ours.</p></div>
-    </section>
-
-    <section class="section venues-section" id="venues" aria-labelledby="venues-heading" tabindex="-1">
-      <div class="section-heading">
-        <p class="eyebrow">Find your way to the festivities</p>
-        <h2 id="venues-heading">Meet us here</h2>
-        <p>All celebrations take place in Faridabad, Haryana.</p>
-      </div>
-      <div class="venue-grid">
-        <article class="venue-card" id="venue-home" tabindex="-1">
-          <span class="venue-number" aria-hidden="true">01 /</span><p class="eyebrow">Mehndi &amp; Haldi</p>
+    <section class="inside-leaf" id="venues" tabindex="-1" data-inside-page="venues" aria-labelledby="venues-title">
+      <div class="inside-leaf-body">
+        <p class="inside-eyebrow">Find your way to the festivities</p>
+        <h2 id="venues-title">Meet us here</h2>
+        <p class="inside-subtitle">All celebrations take place<br>in Faridabad, Haryana.</p>
+        <article class="inside-venue">
+          <p class="inside-eyebrow">Mehndi &amp; Haldi</p>
           <h3>Bride’s home</h3>
           <address>House No. 78, Sector 9,<br>Faridabad</address>
-          <a class="button button-outline" href="https://maps.app.goo.gl/ztaHYJVT7gSah1WEA?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to the bride’s home on Google Maps (opens in a new tab)">Get directions <span aria-hidden="true">↗</span></a>
+          <a class="inside-action" href="https://maps.app.goo.gl/ztaHYJVT7gSah1WEA?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to the bride’s home on Google Maps, opens in a new tab">Get directions <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="venue-card" id="venue-hotel" tabindex="-1">
-          <span class="venue-number" aria-hidden="true">02 /</span><p class="eyebrow">Cocktail Evening</p>
+        <article class="inside-venue">
+          <p class="inside-eyebrow">Cocktail Evening</p>
           <h3>Delite Sarovar Portico</h3>
           <address>Plot No. 17–18, Neelam Bata Road, AC Nagar,<br>New Industrial Township, Faridabad,<br>Haryana 121001</address>
-          <a class="button button-outline" href="https://maps.app.goo.gl/Hc4TM2345s1sSKup9?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Delite Sarovar Portico on Google Maps (opens in a new tab)">Get directions <span aria-hidden="true">↗</span></a>
+          <a class="inside-action" href="https://maps.app.goo.gl/Hc4TM2345s1sSKup9?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Delite Sarovar Portico on Google Maps, opens in a new tab">Get directions <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="venue-card" id="venue-wedding" tabindex="-1">
-          <span class="venue-number" aria-hidden="true">03 /</span><p class="eyebrow">The wedding</p>
+        <article class="inside-venue">
+          <p class="inside-eyebrow">The wedding</p>
           <h3>The Swaram by SK</h3>
           <address>Plot No. 23, Riwajpur, opposite Puri Aman Villa,<br>Sector 89, Faridabad,<br>Haryana 121002</address>
-          <a class="button button-outline" href="https://maps.app.goo.gl/ub3n2jbe5FNJ97rd9?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to The Swaram by SK on Google Maps (opens in a new tab)">Get directions <span aria-hidden="true">↗</span></a>
+          <a class="inside-action inside-action-primary" href="https://maps.app.goo.gl/ub3n2jbe5FNJ97rd9?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to The Swaram by SK on Google Maps, opens in a new tab">Get directions <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
-
-    <section class="closing-section" aria-labelledby="closing-heading">
-      <img src="./assets/monogram.svg?v=cameo" alt="Umang and Aditya's intertwined U and A monogram" width="143" height="80" loading="lazy">
-      <p class="eyebrow">With love, always</p>
-      <h2 id="closing-heading">Your presence is our greatest blessing.</h2>
-      <p>The Goyal &amp; Arora families</p>
-      <p class="hashtag">#UmangWedsAditya</p>
-      <div class="closing-actions">
-        <a href="./wedding-date.ics" download>Save the wedding date <span aria-hidden="true">↗</span></a>
-        <button id="share-invitation" type="button" hidden>Share invitation <span aria-hidden="true">↗</span></button>
-        <button id="replay-opening" type="button" hidden>Watch the opening again <span aria-hidden="true">↗</span></button>
+    <section class="inside-leaf" id="cameo-inside-closing" data-inside-page="closing" aria-labelledby="cameo-inside-closing-title">
+      <div class="inside-leaf-body inside-closing">
+        <img class="inside-closing-mark" data-inside-art="monogram" src="./assets/inside/selected-monogram.png" alt="" width="164" height="92" loading="lazy" decoding="async">
+        <p class="inside-eyebrow">With love, always</p>
+        <h2 id="cameo-inside-closing-title">Your presence<br>is our greatest<br>blessing.</h2>
+        <p class="inside-subtitle">Some moments become memories.<br>Some people make them unforgettable.<br>We would love for you to be a part of ours.</p>
+        <p class="inside-families-signature">The Goyal &amp; Arora families</p>
+        <p class="inside-hashtag">#UmangWedsAditya</p>
+        <a class="inside-action inside-action-primary" data-inside-calendar href="./wedding-date.ics" download="Umang-Aditya-wedding.ics">Save the wedding date <span aria-hidden="true">↗</span></a>
+      </div>
+      <img class="inside-landscape" data-inside-art="landscape" src="./assets/inside/couple-landscape.webp" alt="" width="590" height="235" loading="lazy" decoding="async">
+      <p class="inside-endnote">18 JANUARY 2027 · FARIDABAD</p>
+      <div class="inside-utilities">
+        <button id="share-invitation" class="inside-replay" type="button" hidden>Share invitation ↗</button>
+        <button id="replay-opening" class="inside-replay" type="button" hidden>Watch the opening again ↗</button>
       </div>
       <p id="share-status" class="share-status" role="status"></p>
     </section>
+    <footer class="inside-product-footer"><span>UMANG · ADITYA · 18.01.2027</span><a href="#invitation">Back to the beginning ↑</a></footer>
+  </div>
+</div>
   </main>
-  <footer class="site-footer"><span>UMANG · ADITYA</span><a href="#invitation">Back to the beginning ↑</a><span>18.01.2027</span></footer>
-
   <dialog class="intro" id="intro" aria-labelledby="intro-title" aria-describedby="intro-description">
     <div class="intro-shell">
       <h2 id="intro-title" class="sr-only">Umang and Aditya's Mountain Cameo invitation</h2>
       <p id="intro-description" class="sr-only">Touch the golden lotus to open the doors. The gateway clears completely before Shri Ganesha's blessing appears, followed by the invitation. The opening takes about nine seconds. You can skip it or go directly to celebrations and venues.</p>
       <div class="intro-toolbar">
-        <button class="opening-sound" data-sound-toggle type="button" aria-pressed="false" hidden><span>Music off</span></button>
         <button class="intro-skip" type="button" autofocus>Skip intro <span aria-hidden="true">↗</span></button>
       </div>
       <div class="opening-stage" data-opening-state="cover" role="group" aria-label="Interactive wedding invitation opening">
