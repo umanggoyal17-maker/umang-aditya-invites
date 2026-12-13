@@ -3,6 +3,8 @@
 
   const create = ({ dialog, onComplete, onStart }) => {
     const stage = dialog.querySelector('.opening-stage');
+    const scene = stage.querySelector('.opening-scene');
+    const startButton = stage.querySelector('.opening-start');
     const lotus = stage.querySelector('.opening-lotus');
     const lotusArtwork = lotus.querySelector('img');
     const pendant = stage.querySelector('.opening-pendant');
@@ -36,6 +38,7 @@
     let startedAt = 0;
     let width = 390;
     let height = 585;
+    let sealY = height * .67;
     let drawingWidth = 218;
     let drawingHeight = 304;
     let pixelRatio = 1;
@@ -51,8 +54,8 @@
       phase = nextPhase;
       stage.dataset.openingState = phase;
       status.textContent = {
-        cover: 'Touch the golden lotus to begin.',
-        opening: 'The lotus unlocks the marble gateway.',
+        cover: 'Tap anywhere to open the invitation.',
+        opening: 'A beautiful beginning awaits.',
         blessing: 'With Shri Ganesha’s blessings, a beautiful beginning.',
         reveal: 'Your Mountain Cameo invitation.',
         complete: 'Welcome to our celebration.'
@@ -110,7 +113,7 @@
           const distance = burst * 50;
           particleContext.beginPath();
           particleContext.fillStyle = `rgba(229,186,83,${(1 - burst) * .9})`;
-          particleContext.arc(width / 2 + Math.cos(angle) * distance, height * .67 + Math.sin(angle) * distance - burst * 22, (1 - burst) * 2.2 + .3, 0, Math.PI * 2);
+          particleContext.arc(width / 2 + Math.cos(angle) * distance, sealY + Math.sin(angle) * distance - burst * 22, (1 - burst) * 2.2 + .3, 0, Math.PI * 2);
           particleContext.fill();
         }
       }
@@ -178,8 +181,15 @@
       drawingHeight = drawing.clientHeight;
       drawing.width = Math.round(drawingWidth * pixelRatio);
       drawing.height = Math.round(drawingHeight * pixelRatio);
-      stage.style.setProperty('--opening-seal-y', `${height * .67}px`);
-      stage.style.setProperty('--opening-pendant-top', `${height * .67 + 24}px`);
+      sealY = (height - scene.clientHeight) / 2 + scene.clientHeight * .67;
+      scene.style.setProperty('--opening-seal-y', `${scene.clientHeight * .67}px`);
+      scene.style.setProperty('--opening-pendant-top', `${scene.clientHeight * .67 + 24}px`);
+      const card = document.querySelector('.hero-cameo')?.getBoundingClientRect();
+      if (card) {
+        stage.style.setProperty('--opening-card-top', `${card.top}px`);
+        stage.style.setProperty('--opening-card-left', `${card.left}px`);
+        stage.style.setProperty('--opening-card-width', `${card.width}px`);
+      }
       if (!running && !completed) render(0);
     };
 
@@ -193,7 +203,7 @@
       if (completed) return;
       stop();
       completed = true;
-      lotus.disabled = true;
+      startButton.disabled = true;
       setPhase('complete');
       if (particleContext) particleContext.clearRect(0, 0, particles.width, particles.height);
       onComplete();
@@ -210,7 +220,7 @@
     const play = () => {
       if (!ready || running || !dialog.open) return;
       completed = false;
-      lotus.disabled = true;
+      startButton.disabled = true;
       if (motion.matches) {
         finish();
         return;
@@ -227,8 +237,8 @@
       completed = false;
       phase = 'cover';
       stage.dataset.openingState = 'cover';
-      status.textContent = ready ? 'Touch the golden lotus to begin.' : 'Preparing the opening…';
-      lotus.disabled = !ready;
+      status.textContent = ready ? 'Tap anywhere to open the invitation.' : 'Preparing the opening…';
+      startButton.disabled = !ready;
       measure();
     };
 
@@ -236,15 +246,16 @@
       if (preparation) return preparation;
       stage.style.setProperty('--opening-jade-texture', `url("${new URL('./assets/opening/jade-texture.webp', document.baseURI).href}")`);
       const images = Array.from(stage.querySelectorAll('[data-opening-src]'));
+      stage.querySelectorAll('[data-opening-srcset]').forEach((source) => { source.srcset = source.dataset.openingSrcset; });
       images.forEach((image) => { image.src = image.dataset.openingSrc; });
       fetch('./assets/opening/ganesha-lines.json').then((response) => response.ok ? response.json() : null).then((data) => {
         if (data && typeof Path2D === 'function') paths = data.paths.map((item) => ({ ...item, path: new Path2D(item.d) }));
       }).catch(() => {});
       const markReady = () => {
         ready = true;
-        lotus.disabled = false;
+        startButton.disabled = false;
         if (!running && !completed) {
-          status.textContent = 'Touch the golden lotus to begin.';
+          status.textContent = 'Tap anywhere to open the invitation.';
           measure();
         }
       };
@@ -256,7 +267,7 @@
       return preparation;
     };
 
-    lotus.addEventListener('click', play);
+    startButton.addEventListener('click', play);
     if (typeof ResizeObserver === 'function') new ResizeObserver(measure).observe(stage);
     else window.addEventListener('resize', measure);
     const respectMotion = () => { if (motion.matches && running) finish(); };

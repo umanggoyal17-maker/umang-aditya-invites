@@ -31,9 +31,9 @@
   <link rel="stylesheet" href="./mountain-cameo.css?v=cameo-20261213">
   <link rel="stylesheet" href="./inside.css?v=story-20261213">
   <link rel="stylesheet" href="./date-highlight.css?v=story-20261213">
-  <link rel="stylesheet" href="./opening.css?v=cameo-20261213">
+  <link rel="stylesheet" href="./opening.css?v=fullscreen-20261213">
   <link rel="stylesheet" href="./story.css?v=story-20261213">
-  <script src="./opening.js?v=cameo-20261213" defer></script>
+  <script src="./opening.js?v=fullscreen-20261213" defer></script>
   <script src="./invitation.js?v=every-visit-20261213" defer></script>
   <script src="./date-highlight.js?v=story-20261213" defer></script>
   <link rel="stylesheet" href="./music.css?v=lotus-music-20261213">
@@ -228,7 +228,7 @@
   <dialog class="intro" id="intro" aria-labelledby="intro-title" aria-describedby="intro-description">
     <div class="intro-shell">
       <h2 id="intro-title" class="sr-only">Umang and Aditya's Mountain Cameo invitation</h2>
-      <p id="intro-description" class="sr-only">Touch the golden lotus to open the doors with soft background music. Use the music button to turn it off. The gateway clears completely before Shri Ganesha's blessing appears, followed by the invitation. The opening takes about nine seconds. You can skip it or go directly to celebrations and venues.</p>
+      <p id="intro-description" class="sr-only">Tap anywhere on the full-screen cover to open the doors with soft background music. Keyboard users can activate the Open invitation button. Use the separate music button to turn sound off. The gateway clears completely before Shri Ganesha's blessing appears, followed by the invitation. The opening takes about nine seconds. You can skip it or go directly to celebrations and venues.</p>
       <div class="intro-toolbar">
         <button class="opening-sound" data-music-toggle type="button" aria-pressed="false" aria-label="Turn music on" title="Turn music on" hidden>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.5"/><ellipse cx="16.5" cy="16" rx="3.5" ry="2.5"/><path data-music-slash d="M3 3l18 18"/></svg>
@@ -238,27 +238,30 @@
       </div>
       <p class="sr-only" data-music-status role="status" aria-live="polite"></p>
       <div class="opening-stage" data-opening-state="cover" role="group" aria-label="Interactive wedding invitation opening">
-        <div class="opening-background opening-cold" aria-hidden="true"><img data-opening-src="./assets/opening/mountains-cold.webp" alt=""></div>
-        <div class="opening-background opening-warm" aria-hidden="true"><img data-opening-src="./assets/opening/mountains-warm.webp" alt=""></div>
+        <div class="opening-background opening-cold" aria-hidden="true"><picture><source media="(min-aspect-ratio: 4/3)" data-opening-srcset="./assets/mountains-desktop.webp"><img data-opening-src="./assets/opening/mountains-cold.webp" alt=""></picture></div>
+        <div class="opening-background opening-warm" aria-hidden="true"><picture><source media="(min-aspect-ratio: 4/3)" data-opening-srcset="./assets/mountains-desktop.webp"><img data-opening-src="./assets/opening/mountains-warm.webp" alt=""></picture></div>
         <div class="opening-final" aria-hidden="true"><div class="cameo-art"><img data-opening-src="./assets/mountain-cameo-art.webp" alt="" width="1536" height="1024"></div></div>
         <div class="opening-mist" aria-hidden="true"></div>
-        <div class="opening-blessing" aria-hidden="true">
-          <div class="opening-aura"></div>
-          <img class="opening-ganesha" data-opening-src="./assets/opening/ganesha.webp" alt="">
-          <canvas class="opening-drawing"></canvas>
-          <p class="opening-invocation" lang="hi">॥ श्री गणेशाय नमः ॥</p>
-        </div>
-        <div class="opening-portal" aria-hidden="true">
-          <div class="opening-doorway">
-            <div class="opening-door opening-door-left"></div>
-            <div class="opening-door opening-door-right"></div>
-            <div class="opening-door-light"></div>
-            <img class="opening-door-monogram" data-opening-src="./assets/monogram-gold.svg?v=cameo" alt="" width="285" height="160">
+        <div class="opening-scene" aria-hidden="true">
+          <div class="opening-blessing">
+            <div class="opening-aura"></div>
+            <img class="opening-ganesha" data-opening-src="./assets/opening/ganesha.webp" alt="">
+            <canvas class="opening-drawing"></canvas>
+            <p class="opening-invocation" lang="hi">॥ श्री गणेशाय नमः ॥</p>
           </div>
-          <img class="opening-gateway" data-opening-src="./assets/opening/marble-gateway.webp" alt="">
+          <div class="opening-portal">
+            <div class="opening-doorway">
+              <div class="opening-door opening-door-left"></div>
+              <div class="opening-door opening-door-right"></div>
+              <div class="opening-door-light"></div>
+              <img class="opening-door-monogram" data-opening-src="./assets/monogram-gold.svg?v=cameo" alt="" width="285" height="160">
+            </div>
+            <img class="opening-gateway" data-opening-src="./assets/opening/marble-gateway.webp" alt="">
+          </div>
+          <img class="opening-pendant" data-opening-src="./assets/opening/pendant.webp" alt="">
+          <span class="opening-lotus"><img data-opening-src="./assets/opening/lotus-seal.webp" alt="" width="200" height="200"></span>
         </div>
-        <img class="opening-pendant" data-opening-src="./assets/opening/pendant.webp" alt="" aria-hidden="true">
-        <button class="opening-lotus" type="button" aria-label="Touch the golden lotus to open the invitation with background music" disabled><img data-opening-src="./assets/opening/lotus-seal.webp" alt="" width="200" height="200"></button>
+        <button class="opening-start" type="button" aria-label="Tap anywhere to open the invitation with background music" aria-describedby="opening-status" disabled><span class="sr-only">Open invitation</span></button>
         <canvas class="opening-motes" aria-hidden="true"></canvas>
       </div>
       <p id="opening-status" class="opening-status" role="status" aria-live="polite">Preparing the opening…</p>

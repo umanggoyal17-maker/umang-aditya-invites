@@ -20,11 +20,17 @@ The original root redirect, `bride/`,
   in SVG containers; these are not newly drawn vector letterforms.
 - A matching, locally hosted 1200 × 630 PNG social preview and touch icon.
 - Two self-hosted English font families; readable, high-contrast event details.
-- A lotus-triggered 9.2-second opening: jade doors open in one marble gateway;
+- A full-viewport, tap-anywhere 9.2-second opening: jade doors open in one marble gateway;
   the whole gateway disappears before the gold Ganesh drawing and statue appear;
   the blessing clears before the card reveal. Hard visibility boundaries prevent
   gateway/deity overlap. Skip, Escape, direct links and a replay control remain
-  available. Loading or drawing failures never block the invitation.
+  available. Scenery fills the viewport rather than a narrow framed panel;
+  the gateway and blessing keep their proportions, with a wide landscape on
+  desktop. Safe-area-aware controls sit over the scene. The final reveal aligns
+  with the actual card underneath. Loading or drawing failures never block it.
+  The full cover is one keyboard-accessible start button. Tapping background,
+  artwork, the decorative lotus or the instruction starts the opening, while
+  Skip, navigation and Music remain separate controls and never trigger it.
   The lotus appears on every normal visit and reload, including browser-history
   restores and the `#invitation` cover link. There is no remembered intro-seen
   flag; old stored flags are ignored. Direct section links still bypass it.
@@ -40,9 +46,9 @@ The original root redirect, `bride/`,
 - Bombay Summer by Shane Ivers: a free CC BY 4.0 Indian instrumental with
   bansuri, sitar and tabla, chosen for the warm, gentle direction rather than
   as a recording or imitation of Saibo. The single local audio element starts
-  directly inside the lotus tap handler, loops through the reveal and scrolling,
+  directly inside the cover tap handler, loops through the reveal and scrolling,
   and has only a small on/off button. There are no player dialogs or embeds.
-  Audio downloads only after a lotus tap or explicit music-button gesture.
+  Audio downloads only after a cover tap or explicit music-button gesture.
   A remembered off choice is respected, including during opening replays.
   Reduced-motion and direct-link visitors can use the music button.
   Loading/decoding failures do not block the opening or falsely indicate music
@@ -74,7 +80,7 @@ The invitation never depends on successful audio playback.
 
 From the repository root, run `python3 -m http.server 8000`, then visit
 `http://localhost:8000/bride-v2/`. Open, skip or complete the invitation, then
-reload or reopen the base URL: the lotus must appear again and wait for a tap.
+reload or reopen the base URL: the full-screen cover must appear again and wait for a tap.
 An old intro-seen flag must not suppress it. `#schedule` and `#venues` still
 bypass the intro. Music never starts on page load; its remembered mute choice
 is independent of whether the opening has been viewed.
@@ -90,7 +96,7 @@ publication until the Pages deployment and a fresh HTTP check succeed.
 ## Validation
 
 Validate responsive layouts at 320–1920 CSS pixels in Chrome and WebKit,
-the lotus/skip/replay keyboard flows, frame-by-frame gateway/blessing separation,
+the cover/skip/replay keyboard flows, frame-by-frame gateway/blessing separation,
 reduced motion, blocked storage, disabled JavaScript, calendar, maps,
 sharing, countdown dates and automated accessibility checks. Browser emulation
 is not testing on physical phones or inside WhatsApp. Social metadata is provided,
@@ -98,7 +104,7 @@ but WhatsApp's preview cache and actual in-app behaviour are not guaranteed.
 
 Check that the date follows the reveal, every ceremony remains visible without
 tabs, countdown expiry never displays negative values, and no soundtrack is
-requested without guest action. Check actual lotus-start audio progression,
+requested without guest action. Check actual cover-tap audio progression,
 scrolling, looping, pause/resume, remembered mute, rapid toggles and failed audio
 requests. Automated browser checks cover mobile and
 desktop, including gateway/blessing separation and WCAG AA checks.
