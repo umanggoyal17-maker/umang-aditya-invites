@@ -1,0 +1,48 @@
+.intro { display: none; position: fixed; inset: 0; max-width: none; max-height: none; width: 100%; height: 100%; height: 100dvh; margin: 0; padding: 0; border: 0; color: var(--jade); background: var(--ivory); overflow-y: auto; }
+.intro::backdrop { background: var(--ivory); }
+.intro[open] { display: block; }
+.intro[open]::before { content: none; }
+.intro-shell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 100%; padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+.intro-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: min(100%, 430px, calc((100dvh - 170px) * .6667)); min-width: min(100%, 200px); min-height: 44px; padding: 0; letter-spacing: normal; }
+.intro-skip, .opening-sound { min-height: 44px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); color: var(--jade); font: 13px var(--sans); }
+.intro-shortcuts { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px; margin: 0; font-size: 13px; }
+.intro-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; }
+.opening-status { min-height: 23px; max-width: 430px; margin: 0; text-align: center; font: 13px/1.7 var(--sans); }
+.opening-stage { position: relative; isolation: isolate; width: min(100%, 430px, calc((100dvh - 170px) * .6667)); min-width: min(100%, 200px); aspect-ratio: 2 / 3; overflow: hidden; background: var(--ivory); perspective: 1100px; }
+.opening-stage img { display: block; max-width: 100%; user-select: none; }
+.opening-background { position: absolute; inset: -2%; transform-origin: center 60%; }
+.opening-background > img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.65) brightness(1.04); }
+.opening-warm { opacity: 0; }
+.opening-mist { position: absolute; inset: 53% -28% -8%; background: radial-gradient(ellipse at 24% 63%, #faf5e8f5 0, #faf5e8b0 24%, transparent 56%), radial-gradient(ellipse at 76% 80%, #faf5e8ef 0, #faf5e8b0 32%, transparent 64%); filter: blur(13px); pointer-events: none; }
+.opening-blessing { position: absolute; inset: 0; z-index: 7; opacity: 0; visibility: hidden; pointer-events: none; }
+.opening-aura { position: absolute; width: 84%; aspect-ratio: 1; top: 19%; left: 8%; background: repeating-conic-gradient(from 0deg, #e0c37600 0deg 14deg, #f4df9c55 14deg 16deg), radial-gradient(ellipse, #fff6c2c9, #e8c57538 42%, transparent 68%); mask-image: radial-gradient(ellipse, #000 13%, #000a 38%, transparent 67%); -webkit-mask-image: radial-gradient(ellipse, #000 13%, #000a 38%, transparent 67%); opacity: 0; }
+.opening-drawing, .opening-ganesha { position: absolute; top: 22%; left: 22%; width: 56%; height: 52%; object-fit: contain; }
+.opening-ganesha { opacity: 0; filter: drop-shadow(0 0 16px #fff0bd90); }
+.opening-invocation { position: absolute; top: 78%; left: 12px; right: 12px; margin: 0; color: #7f5b23; text-align: center; font: 17px Georgia, "Times New Roman", serif; opacity: 0; }
+.opening-portal { position: absolute; z-index: 11; inset: 8%; opacity: 1; perspective: 850px; transform-style: preserve-3d; transform-origin: center; pointer-events: none; }
+.opening-gateway { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; object-fit: fill; filter: drop-shadow(0 5px 8px #30473b25); }
+.opening-doorway { position: absolute; left: 21%; right: 21%; top: 31%; bottom: 1%; perspective: 800px; transform-style: preserve-3d; }
+.opening-door { position: absolute; top: 0; bottom: 0; width: 50.3%; background: linear-gradient(120deg, #335c4cc9, #698372bd), var(--opening-jade-texture) center / cover; border: 1px solid #b99b5e; backface-visibility: hidden; box-shadow: inset 0 0 22px #14382e70; }
+.opening-door::after { content: ""; position: absolute; inset: 15px 10px 12px; border: 1px solid #c6ae77a0; border-radius: 60% 60% 3px 3px; box-shadow: inset 0 0 0 5px #b89d5f12, 0 0 0 4px #b89d5f12; }
+.opening-door-left { left: 0; transform-origin: left center; border-radius: 90% 0 0 0 / 28% 0 0 0; }
+.opening-door-right { right: 0; transform-origin: right center; border-radius: 0 90% 0 0 / 0 28% 0 0; }
+.opening-door-light { position: absolute; left: calc(50% - 2px); width: 4px; top: 2%; bottom: 0; background: #fff4ba; box-shadow: 0 0 12px 5px #f8ce6d80; opacity: .65; }
+.opening-door-monogram { position: absolute; z-index: 3; top: 26%; left: 9%; width: 82%; height: auto; }
+.opening-pendant { position: absolute; z-index: 12; left: calc(50% - 6px); top: var(--opening-pendant-top, 71%); width: 12px; height: 90px; object-fit: fill; transform-origin: center top; }
+.opening-lotus { position: absolute; z-index: 20; left: 50%; top: var(--opening-seal-y, 67%); transform: translate(-50%, -50%); width: 80px; min-height: 80px; padding: 0; border: 0; background: transparent; filter: drop-shadow(0 4px 7px #3a433d32); }
+.opening-lotus > img { width: 100%; height: auto; }
+.opening-lotus:disabled { cursor: default; }
+.opening-motes { position: absolute; z-index: 15; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.opening-final { position: absolute; inset: 0; z-index: 2; display: grid; align-items: center; opacity: 0; visibility: hidden; pointer-events: none; background: var(--ivory); }
+.opening-final .cameo-art { width: 100%; }
+.opening-stage .cameo-art > img { max-width: none; }
+.opening-stage[data-opening-state="complete"] .opening-final { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+.opening-stage[data-opening-state="complete"] .opening-portal, .opening-stage[data-opening-state="complete"] .opening-blessing, .opening-stage[data-opening-state="complete"] .opening-lotus, .opening-stage[data-opening-state="complete"] .opening-pendant, .opening-stage[data-opening-state="complete"] .opening-mist { visibility: hidden !important; }
+@media (max-width: 360px) {
+  .intro-skip, .opening-sound { padding-inline: 12px; }
+  .opening-lotus { width: 66px; min-height: 66px; }
+  .opening-invocation { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-stage *, .opening-stage *::before, .opening-stage *::after { animation: none !important; transition: none !important; }
+}

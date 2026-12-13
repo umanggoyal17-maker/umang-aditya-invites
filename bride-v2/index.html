@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#234b40">
   <meta name="description" content="With the blessings of our families, join Umang Goyal and Aditya Arora for their wedding celebrations, 16–18 January 2027 in Faridabad.">
-  <title>Umang &amp; Aditya | A Celebration of Togetherness</title>
+  <title>Umang &amp; Aditya | Mountain Cameo Wedding Invitation</title>
   <link rel="canonical" href="https://umanggoyal17-maker.github.io/umang-aditya-invites/bride-v2/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
@@ -13,7 +13,7 @@
   <meta property="og:title" content="Umang &amp; Aditya · You're Invited">
   <meta property="og:description" content="Three days of love, laughter and new beginnings. 16–18 January 2027 · Faridabad. With love, the Goyal &amp; Arora families.">
   <meta property="og:url" content="https://umanggoyal17-maker.github.io/umang-aditya-invites/bride-v2/">
-  <meta property="og:image" content="https://umanggoyal17-maker.github.io/umang-aditya-invites/bride-v2/assets/og-preview.png">
+  <meta property="og:image" content="https://umanggoyal17-maker.github.io/umang-aditya-invites/bride-v2/assets/mountain-cameo-og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,26 +21,29 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Umang &amp; Aditya · You're Invited">
   <meta name="twitter:description" content="16–18 January 2027 · Faridabad. A celebration of togetherness.">
-  <meta name="twitter:image" content="https://umanggoyal17-maker.github.io/umang-aditya-invites/bride-v2/assets/og-preview.png">
+  <meta name="twitter:image" content="https://umanggoyal17-maker.github.io/umang-aditya-invites/bride-v2/assets/mountain-cameo-og.png">
   <meta name="twitter:image:alt" content="Umang &amp; Aditya · 16–18 January 2027 · Faridabad">
-  <link rel="icon" type="image/svg+xml" href="./assets/monogram.svg">
-  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=cameo">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=cameo">
   <link rel="preload" href="./assets/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./invitation.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=cameo-20261213">
+  <link rel="stylesheet" href="./mountain-cameo.css?v=cameo-20261213">
+  <link rel="stylesheet" href="./opening.css?v=cameo-20261213">
+  <script src="./opening.js?v=cameo-20261213" defer></script>
+  <script src="./invitation.js?v=cameo-20261213" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#schedule">Skip to the celebrations</a>
   <header class="site-header">
     <a class="brand" href="#invitation" aria-label="Umang and Aditya, invitation">
-      <img src="./assets/monogram.svg" alt="" width="52" height="52">
-      <span>UMANG <span class="brand-amp">&amp;</span> ADITYA</span>
+      <img src="./assets/monogram.svg?v=cameo" alt="" width="80" height="45">
+      <span>UMANG <span class="brand-amp">·</span> ADITYA</span>
     </a>
     <nav aria-label="Invitation navigation">
       <a href="#schedule">Celebrations</a>
       <a href="#venues">Venues</a>
-      <button class="sound-toggle" type="button" aria-pressed="false" hidden>
+      <button class="sound-toggle" data-sound-toggle type="button" aria-pressed="false" hidden>
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.5"/><ellipse cx="16.5" cy="16" rx="3.5" ry="2.5"/></svg>
         <span>Music off</span>
       </button>
@@ -49,24 +52,16 @@
 
   <main>
     <section class="hero" id="invitation" aria-labelledby="couple-names" tabindex="-1">
-      <picture class="hero-mountains" aria-hidden="true">
-        <source media="(max-width: 600px)" srcset="./assets/mountains-mobile.webp">
-        <img src="./assets/mountains-desktop.webp" alt="" width="1536" height="1024" fetchpriority="high">
-      </picture>
-      <div class="hero-side hero-side-left" aria-hidden="true">A CELEBRATION<br>OF TOGETHERNESS</div>
-      <div class="hero-side hero-side-right" aria-hidden="true">16 — 18 JANUARY<br>FARIDABAD, 2027</div>
-      <div class="invitation-frame">
-        <img class="ganesha-small" src="./assets/ganesha.webp" alt="Shri Ganesha" width="58" height="72">
-        <p class="shloka" lang="hi">॥ श्री गणेशाय नमः ॥</p>
-        <p class="eyebrow hero-eyebrow">With the blessings of our elders</p>
-        <p class="hero-intro">Together with our families, we invite you<br>to celebrate the wedding of</p>
-        <h1 id="couple-names"><span>Umang</span><span class="name-amp">&amp;</span><span>Aditya</span></h1>
-        <div class="hero-date"><span>MONDAY</span><strong>18 January 2027</strong><span>FARIDABAD, HARYANA</span></div>
-        <p class="hero-note">A little laughter. A lifetime of love.<br>A new beginning, made beautiful by you.</p>
+      <h1 id="couple-names" class="sr-only">Umang Goyal weds Aditya Arora</h1>
+      <a class="hero-cameo cameo-art" href="#schedule" aria-label="Open our invitation and explore the celebrations">
+        <img src="./assets/mountain-cameo-art.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      </a>
+      <div class="hero-details">
+        <p class="hero-live-date"><time datetime="2027-01-18">Monday, 18 January 2027</time><span>Faridabad, Haryana</span></p>
+        <p class="hero-live-note">With the blessings of our elders, we invite you to celebrate with us.</p>
         <a class="button button-primary" href="#schedule">Explore the celebrations <span aria-hidden="true">↓</span></a>
         <a class="calendar-link" href="./wedding-date.ics" download>Save the wedding date <span aria-hidden="true">↗</span></a>
       </div>
-      <span class="hero-caption">SNOW &amp; JADE · LOVE &amp; LIGHT</span>
     </section>
 
     <div class="countdown-strip" aria-label="Wedding date">
@@ -189,7 +184,7 @@
     </section>
 
     <section class="closing-section" aria-labelledby="closing-heading">
-      <img src="./assets/monogram.svg" alt="Umang and Aditya monogram" width="102" height="102" loading="lazy">
+      <img src="./assets/monogram.svg?v=cameo" alt="Umang and Aditya's intertwined U and A monogram" width="143" height="80" loading="lazy">
       <p class="eyebrow">With love, always</p>
       <h2 id="closing-heading">Your presence is our greatest blessing.</h2>
       <p>The Goyal &amp; Arora families</p>
@@ -197,23 +192,48 @@
       <div class="closing-actions">
         <a href="./wedding-date.ics" download>Save the wedding date <span aria-hidden="true">↗</span></a>
         <button id="share-invitation" type="button" hidden>Share invitation <span aria-hidden="true">↗</span></button>
+        <button id="replay-opening" type="button" hidden>Watch the opening again <span aria-hidden="true">↗</span></button>
       </div>
       <p id="share-status" class="share-status" role="status"></p>
     </section>
   </main>
-  <footer class="site-footer"><span>UMANG &amp; ADITYA</span><a href="#invitation">Back to the beginning ↑</a><span>18.01.2027</span></footer>
+  <footer class="site-footer"><span>UMANG · ADITYA</span><a href="#invitation">Back to the beginning ↑</a><span>18.01.2027</span></footer>
 
   <dialog class="intro" id="intro" aria-labelledby="intro-title" aria-describedby="intro-description">
-    <div class="intro-toolbar"><span>UMANG &amp; ADITYA</span><button class="intro-skip" type="button" autofocus>Skip intro <span aria-hidden="true">↗</span></button></div>
-    <div class="intro-content">
-      <img class="intro-ganesha" src="./assets/ganesha.webp" alt="Shri Ganesha, blessing this new beginning" width="148" height="184">
-      <p class="shloka" lang="hi">॥ श्री गणेशाय नमः ॥</p>
-      <h2 id="intro-title">Every beautiful beginning<br>starts with a blessing.</h2>
-      <p id="intro-description">With the blessings of Shri Ganesha,<br>we welcome you to our celebration.</p>
-      <button class="button button-primary intro-open" type="button">Open our invitation <span aria-hidden="true">→</span></button>
+    <div class="intro-shell">
+      <h2 id="intro-title" class="sr-only">Umang and Aditya's Mountain Cameo invitation</h2>
+      <p id="intro-description" class="sr-only">Touch the golden lotus to open the doors. The gateway clears completely before Shri Ganesha's blessing appears, followed by the invitation. The opening takes about nine seconds. You can skip it or go directly to celebrations and venues.</p>
+      <div class="intro-toolbar">
+        <button class="opening-sound" data-sound-toggle type="button" aria-pressed="false" hidden><span>Music off</span></button>
+        <button class="intro-skip" type="button" autofocus>Skip intro <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="opening-stage" data-opening-state="cover" role="group" aria-label="Interactive wedding invitation opening">
+        <div class="opening-background opening-cold" aria-hidden="true"><img data-opening-src="./assets/opening/mountains-cold.webp" alt=""></div>
+        <div class="opening-background opening-warm" aria-hidden="true"><img data-opening-src="./assets/opening/mountains-warm.webp" alt=""></div>
+        <div class="opening-final" aria-hidden="true"><div class="cameo-art"><img data-opening-src="./assets/mountain-cameo-art.webp" alt="" width="1536" height="1024"></div></div>
+        <div class="opening-mist" aria-hidden="true"></div>
+        <div class="opening-blessing" aria-hidden="true">
+          <div class="opening-aura"></div>
+          <img class="opening-ganesha" data-opening-src="./assets/opening/ganesha.webp" alt="">
+          <canvas class="opening-drawing"></canvas>
+          <p class="opening-invocation" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+        </div>
+        <div class="opening-portal" aria-hidden="true">
+          <div class="opening-doorway">
+            <div class="opening-door opening-door-left"></div>
+            <div class="opening-door opening-door-right"></div>
+            <div class="opening-door-light"></div>
+            <img class="opening-door-monogram" data-opening-src="./assets/monogram-gold.svg?v=cameo" alt="" width="285" height="160">
+          </div>
+          <img class="opening-gateway" data-opening-src="./assets/opening/marble-gateway.webp" alt="">
+        </div>
+        <img class="opening-pendant" data-opening-src="./assets/opening/pendant.webp" alt="" aria-hidden="true">
+        <button class="opening-lotus" type="button" aria-label="Touch the golden lotus to open the invitation" disabled><img data-opening-src="./assets/opening/lotus-seal.webp" alt="" width="200" height="200"></button>
+        <canvas class="opening-motes" aria-hidden="true"></canvas>
+      </div>
+      <p id="opening-status" class="opening-status" role="status" aria-live="polite">Preparing the opening…</p>
       <div class="intro-shortcuts"><a href="#schedule">Go to celebrations</a><span aria-hidden="true">·</span><a href="#venues">Go to venues</a></div>
     </div>
-    <div class="intro-progress" aria-hidden="true"></div>
   </dialog>
 </body>
 </html>

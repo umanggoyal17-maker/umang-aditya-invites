@@ -7,24 +7,33 @@ framework, server, analytics, external fonts, or backend is required.
 
 Every new file lives in `bride-v2/`. This version does not import the original
 invitation's code or shared styles and does not write to its local-storage keys.
-It registers no service worker. Artwork and music are independent, optimised copies of the
-existing repository assets. The original root redirect, `bride/`,
+It registers no service worker. All artwork and music are self-hosted copies.
+The original root redirect, `bride/`,
 `bride-wedding-day/`, and `nimantran-assets/` are unchanged.
 
 ## Improvements
 
-- Original jade, ivory, mountain, marble, and Ganesh elements, with restrained gold.
-- Custom vector U & A monogram and a locally hosted 1200 × 630 PNG social preview.
+- The approved Mountain Cameo card: ivory, jasmine, a symbolic couple, a snowy
+  panorama and a fine gold frame, with the selected intertwined U/A lettering.
+- The selected initials are extracted from the approved artwork and embedded
+  in SVG containers; these are not newly drawn vector letterforms.
+- A matching, locally hosted 1200 × 630 PNG social preview and touch icon.
 - Two self-hosted English font families; readable, high-contrast event details.
-- A 5.2-second, keyboard-accessible Ganesh opening with skip and direct links.
+- A lotus-triggered 9.2-second opening: jade doors open in one marble gateway;
+  the whole gateway disappears before the gold Ganesh drawing and statue appear;
+  the blessing clears before the card reveal. Hard visibility boundaries prevent
+  gateway/deity overlap. Skip, Escape, direct links and a replay control remain
+  available. Loading or drawing failures never block the invitation.
   The intro is not shown on repeat visits, direct hash links, or reduced-motion
-  preferences. If storage is blocked, the site still works but cannot remember
+  preferences. Reduced-motion visitors see the static card, including on replay.
+  If storage is blocked, the site still works but cannot remember
   a visit after closing the browser. No JavaScript means no intro or content gate.
 - Full schedule, families, and directions in the initial HTML, even without JS.
 - Accurate ceremony names, original timings in IST, and explicit unknown Mehndi
   timing. Laavan retains its original 9:15 PM data and its corrected poetic title.
 - Optional music (off by default), lazy-loaded only when requested. A remembered
   music preference still requires a user gesture; rejected autoplay is handled.
+  The optional opening shankh plays only after a user gesture with music enabled.
 - An all-day wedding-date calendar download with the exact evening schedule in
   its description, native sharing/copy fallback, and a date-aware countdown.
 - Responsive desktop/mobile layouts, visible keyboard focus, reduced motion,
@@ -58,23 +67,26 @@ publication until the Pages deployment and a fresh HTTP check succeed.
 
 ## Validation
 
-The local browser suite passed 31 checks, including Chrome at 320, 360, 390,
-430, 768, 1024, 1440, and 1920 CSS pixels; WebKit on desktop and an emulated
-iPhone 13; an emulated Android touch viewport; all six ceremonies and family
-details; source-preserving map targets; calendar download; opt-in music;
-sharing fallback; intro skip, Escape, timeout, repeat visits and deep links;
-disabled JavaScript; blocked storage; unavailable native dialogs; and countdown states before, on, and
-after the wedding. Automated axe-core checks reported no WCAG 2.2 AA-tagged
-violations on desktop, mobile, or the intro. Screenshots were visually reviewed.
-This is browser automation, not testing on physical phones or inside WhatsApp.
-The WhatsApp-compatible PNG and metadata are provided, but WhatsApp's preview
-cache and actual in-app behaviour cannot be guaranteed by local browser tests.
+Validate responsive layouts at 320–1920 CSS pixels in Chrome and WebKit,
+the lotus/skip/replay keyboard flows, frame-by-frame gateway/blessing separation,
+reduced motion, blocked storage, disabled JavaScript, calendar, maps, music,
+sharing, countdown dates and automated accessibility checks. Browser emulation
+is not testing on physical phones or inside WhatsApp. Social metadata is provided,
+but WhatsApp's preview cache and actual in-app behaviour are not guaranteed.
+
+The local suite passed 37 checks for this redesign, including zero simultaneous
+gateway/blessing frames across 486 samples and zero automated WCAG AA violations
+on the desktop, mobile and opening views. Screenshots were visually reviewed.
 
 ## Assets
 
-Artwork and `wedding-music.m4a` are copied from the original Himadri invitation
-already present in this repository. The monogram and social-preview layout are
-new. `social-preview.html` is the editable 1200 × 630 source; `assets/og-preview.png`
-is its rasterised output for social clients that do not support SVG previews.
+`assets/mountain-cameo-art.webp` preserves the selected, original generated
+Mountain Cameo concept; CSS crops its right-hand card without changing the design.
+The jade/gold monograms preserve that exact approved lettering, with transparent
+paper treatment. Opening artwork, Ganesh line data, shankh and `wedding-music.m4a`
+are independent optimised copies of the invitation's existing artwork/audio,
+as assembled in the approved ceremonial preview. There are no cousin-card assets.
+`social-preview.html` is the editable 1200 × 630 source;
+`assets/mountain-cameo-og.png` is its rasterised output for social clients.
 The two Latin webfonts are Cormorant Garamond and Manrope from Google Fonts,
 distributed under the SIL Open Font License; their licenses are in `assets/`.
