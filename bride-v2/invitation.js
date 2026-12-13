@@ -2,39 +2,29 @@
   'use strict';
 
   const intro = document.querySelector('#intro');
-  const introKey = 'umang-aditya:bride-v2:mountain-cameo-intro-seen';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const replayButton = document.querySelector('#replay-opening');
   let opening;
   let previousOverflow = '';
-  let replaying = false;
-
-  const readPreference = (key) => {
-    try { return localStorage.getItem(key); } catch { return null; }
-  };
-  const savePreference = (key, value) => {
-    try { localStorage.setItem(key, value); } catch { return; }
-  };
+  const startsAtCover = () => !location.hash || location.hash === '#invitation';
 
   const closeIntro = (destination) => {
     if (opening) opening.stop();
-    savePreference(introKey, 'yes');
     if (intro.open) intro.close();
     document.body.style.overflow = previousOverflow;
     const target = document.getElementById((destination || '#invitation').slice(1)) || document.querySelector('#invitation');
     target.focus({ preventScroll: true });
-    if (replaying && !destination) target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    replaying = false;
+    if (!destination) target.scrollIntoView({ behavior: 'instant', block: 'start' });
   };
 
   const supportedOpening = typeof intro.showModal === 'function' && typeof window.UmangAdityaOpening?.create === 'function';
-  const openIntro = (isReplay = false) => {
+  const openIntro = () => {
     if (!supportedOpening || intro.open) return;
     if (reducedMotion.matches) {
       document.querySelector('#invitation').scrollIntoView({ behavior: 'instant', block: 'start' });
       return;
     }
-    replaying = isReplay;
+    window.scrollTo({ top: 0, behavior: 'instant' });
     previousOverflow = document.body.style.overflow;
     intro.showModal();
     document.body.style.overflow = 'hidden';
@@ -49,8 +39,11 @@
   });
   intro.addEventListener('cancel', (event) => { event.preventDefault(); closeIntro(); });
   replayButton.hidden = !supportedOpening;
-  replayButton.addEventListener('click', () => openIntro(true));
-  if (!location.hash && !readPreference(introKey)) openIntro();
+  replayButton.addEventListener('click', openIntro);
+  if (startsAtCover()) openIntro();
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && startsAtCover()) openIntro();
+  });
   window.addEventListener('hashchange', () => { if (intro.open) closeIntro(location.hash); });
   window.addEventListener('pagehide', () => { if (intro.open) closeIntro(); });
 

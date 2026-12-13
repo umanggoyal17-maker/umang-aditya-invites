@@ -25,10 +25,11 @@ The original root redirect, `bride/`,
   the blessing clears before the card reveal. Hard visibility boundaries prevent
   gateway/deity overlap. Skip, Escape, direct links and a replay control remain
   available. Loading or drawing failures never block the invitation.
-  The intro is not shown on repeat visits, direct hash links, or reduced-motion
-  preferences. Reduced-motion visitors see the static card, including on replay.
-  If storage is blocked, the site still works but cannot remember
-  a visit after closing the browser. No JavaScript means no intro or content gate.
+  The lotus appears on every normal visit and reload, including browser-history
+  restores and the `#invitation` cover link. There is no remembered intro-seen
+  flag; old stored flags are ignored. Direct section links still bypass it.
+  Reduced-motion visitors see the static card, including on replay. Blocked
+  storage does not prevent opening. No JavaScript means no intro or content gate.
 - A continuous illustrated invitation: the reveal leads to an oversized wedding
   date and four-part live countdown, family blessings, all six ceremonies,
   directions and a matching closing. Mobile follows the approved preview;
@@ -43,7 +44,7 @@ The original root redirect, `bride/`,
   and has only a small on/off button. There are no player dialogs or embeds.
   Audio downloads only after a lotus tap or explicit music-button gesture.
   A remembered off choice is respected, including during opening replays.
-  Reduced-motion, direct-link and repeat visitors can use the music button.
+  Reduced-motion and direct-link visitors can use the music button.
   Loading/decoding failures do not block the opening or falsely indicate music
   is playing. Quiet mastering and short fades are baked into the audio file.
 - An all-day wedding-date calendar download with the exact evening schedule in
@@ -72,9 +73,11 @@ The invitation never depends on successful audio playback.
 ## Local preview
 
 From the repository root, run `python3 -m http.server 8000`, then visit
-`http://localhost:8000/bride-v2/`. Preview the first visit in a private window;
-reload to check that the opening does not repeat. `#schedule` and `#venues`
-bypass the intro even for new visitors.
+`http://localhost:8000/bride-v2/`. Open, skip or complete the invitation, then
+reload or reopen the base URL: the lotus must appear again and wait for a tap.
+An old intro-seen flag must not suppress it. `#schedule` and `#venues` still
+bypass the intro. Music never starts on page load; its remembered mute choice
+is independent of whether the opening has been viewed.
 
 ## Publishing
 
