@@ -36,6 +36,8 @@
   <script src="./opening.js?v=cameo-20261213" defer></script>
   <script src="./invitation.js?v=story-20261213" defer></script>
   <script src="./date-highlight.js?v=story-20261213" defer></script>
+  <link rel="stylesheet" href="./music.css?v=saibo-20261213">
+  <script src="./music.js?v=saibo-20261213" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#schedule">Skip to the celebrations</a>
@@ -47,6 +49,10 @@
     <nav aria-label="Invitation navigation">
       <a href="#schedule">Celebrations</a>
       <a href="#venues">Venues</a>
+      <button class="sound-toggle" data-saibo-toggle type="button" aria-pressed="false" aria-label="Play Saibo piano instrumental through SoundCloud" title="Play Saibo" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.5"/><ellipse cx="16.5" cy="16" rx="3.5" ry="2.5"/></svg>
+        <span>Play Saibo</span>
+      </button>
     </nav>
   </header>
   <main>
@@ -213,17 +219,39 @@
       </div>
       <p id="share-status" class="share-status" role="status"></p>
     </section>
+    <section class="inside-leaf music-section" id="saibo-music" tabindex="-1" aria-labelledby="saibo-music-title">
+      <div class="inside-leaf-body">
+        <p class="inside-eyebrow">A melody for our beginning</p>
+        <h2 id="saibo-music-title">Saibo</h2>
+        <p class="music-performer">Piano instrumental by Parth Bhavsar<br>thepianoguy05 · SoundCloud</p>
+        <button class="inside-action inside-action-primary" data-saibo-toggle type="button" aria-pressed="false" hidden><span>Play Saibo</span></button>
+        <button class="inside-action" id="open-saibo-player" type="button" hidden>Open music player</button>
+        <p class="music-status" data-saibo-status role="status" aria-live="polite">Tap Play Saibo to listen while you read.</p>
+        <p class="music-privacy">The player connects to SoundCloud only when you choose to play.</p>
+        <a class="music-source" href="https://soundcloud.com/user-190451302/saibo-instrumental-version" target="_blank" rel="noopener noreferrer">Listen on SoundCloud <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
     <footer class="inside-product-footer"><span>UMANG · ADITYA · 18.01.2027</span><a href="#invitation">Back to the beginning ↑</a></footer>
   </div>
 </div>
   </main>
+  <dialog class="music-dialog" id="saibo-dialog" aria-labelledby="saibo-dialog-title">
+    <h2 id="saibo-dialog-title">Saibo</h2>
+    <p class="music-performer">Piano instrumental by Parth Bhavsar<br>thepianoguy05 · SoundCloud</p>
+    <div id="saibo-player-shell" class="music-player-shell" hidden></div>
+    <p class="music-status" data-saibo-status role="status" aria-live="polite">Tap the play button in the SoundCloud player if your browser asks for another tap.</p>
+    <button id="continue-invitation" type="button" autofocus>Continue invitation</button>
+    <p class="music-dialog-note">Your music can keep playing while you read. Pause it with the music button.</p>
+  </dialog>
   <dialog class="intro" id="intro" aria-labelledby="intro-title" aria-describedby="intro-description">
     <div class="intro-shell">
       <h2 id="intro-title" class="sr-only">Umang and Aditya's Mountain Cameo invitation</h2>
       <p id="intro-description" class="sr-only">Touch the golden lotus to open the doors. The gateway clears completely before Shri Ganesha's blessing appears, followed by the invitation. The opening takes about nine seconds. You can skip it or go directly to celebrations and venues.</p>
       <div class="intro-toolbar">
+        <button class="opening-sound" data-saibo-toggle type="button" aria-pressed="false" aria-label="Play Saibo piano instrumental through SoundCloud" hidden><span>Play Saibo</span></button>
         <button class="intro-skip" type="button" autofocus>Skip intro <span aria-hidden="true">↗</span></button>
       </div>
+      <p class="opening-music-status" data-saibo-status role="status" aria-live="polite"></p>
       <div class="opening-stage" data-opening-state="cover" role="group" aria-label="Interactive wedding invitation opening">
         <div class="opening-background opening-cold" aria-hidden="true"><img data-opening-src="./assets/opening/mountains-cold.webp" alt=""></div>
         <div class="opening-background opening-warm" aria-hidden="true"><img data-opening-src="./assets/opening/mountains-warm.webp" alt=""></div>

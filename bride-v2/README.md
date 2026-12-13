@@ -1,7 +1,8 @@
 # Umang & Aditya — bride-v2
 
 An independent, static redesign of the bride-side wedding invitation. No build,
-framework, server, analytics, external fonts, or backend is required.
+framework, server, invitation analytics, external fonts, or backend is required.
+Optional music streams through SoundCloud after a guest chooses to play it.
 
 ## Isolation
 
@@ -35,8 +36,14 @@ The original root redirect, `bride/`,
 - Full schedule, families, and directions in the initial HTML, even without JS.
 - Accurate ceremony names, original timings in IST, and explicit unknown Mehndi
   timing. Laavan retains its original 9:15 PM data and its corrected poetic title.
-- Music is omitted from this update. There is no YouTube player, silent music
-  button, autoplay or new soundtrack download; earlier audio assets are unused.
+- Optional Saibo piano instrumental by Parth Bhavsar (thepianoguy05), through
+  the creator's public SoundCloud embed. Guests can start/pause it from the
+  cover or header; the full native player opens in a separate music panel,
+  with attribution and a source link at the end of the invitation. On browsers
+  that require a direct gesture, tap Play inside SoundCloud, then Continue
+  invitation; the same player keeps running without being moved or reloaded.
+  No third-party player requests occur before a guest chooses to play. Music
+  does not start automatically, and playback status follows actual progress.
 - An all-day wedding-date calendar download with the exact evening schedule in
   its description, native sharing/copy fallback, and a date-aware countdown to
   18 January 2027 at 7:00 PM IST. It refreshes each second while the page is
@@ -54,6 +61,10 @@ No contact numbers, new addresses, guest data, or invented ceremony times are
 added. The existing residential address is retained as requested. This is a
 public invitation: the address and directions remain public. The social preview
 does not include residential or family details. There is no RSVP data collection.
+Choosing music connects to SoundCloud, whose own privacy and cookie practices
+apply. The recording is not downloaded, copied into this repository, extracted,
+edited or synchronized to the opening. Playback can vary by network/browser or
+if the creator later changes availability. The invitation never depends on it.
 
 ## Local preview
 
@@ -81,7 +92,8 @@ but WhatsApp's preview cache and actual in-app behaviour are not guaranteed.
 
 Check that the date follows the reveal, every ceremony remains visible without
 tabs, countdown expiry never displays negative values, and no soundtrack is
-requested. Automated browser checks and screenshot review cover mobile and
+requested without guest action. Check actual music progression, pause/resume,
+loading cancellation and provider failures. Automated browser checks cover mobile and
 desktop, including gateway/blessing separation and WCAG AA checks.
 
 ## Assets
@@ -98,3 +110,15 @@ matching landscape and selected initials. Earlier `shankh.m4a` and
 `assets/mountain-cameo-og.png` is its rasterised output for social clients.
 The two Latin webfonts are Cormorant Garamond and Manrope from Google Fonts,
 distributed under the SIL Open Font License; their licenses are in `assets/`.
+
+## Music source
+
+Saibo — Instrumental Version by Parth Bhavsar | thepianoguy05:
+https://soundcloud.com/user-190451302/saibo-instrumental-version
+SoundCloud track ID: `1126253347`; published 17 September 2021; approximately
+3 minutes 16 seconds. The creator enables embedding for all. The recording is
+all-rights-reserved, not Creative Commons and not licensed for rehosting.
+Use only its normal, branded SoundCloud embed; do not download or substitute
+a direct media URL. This piano interpretation differs from Naveen Kumar's
+YouTube recording. Native controls, artist attribution and the source link
+remain available. No login, subscription, API credentials or download is used.
