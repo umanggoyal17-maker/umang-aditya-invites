@@ -38,7 +38,7 @@
     previousOverflow = document.body.style.overflow;
     intro.showModal();
     document.body.style.overflow = 'hidden';
-    if (!opening) opening = window.UmangAdityaOpening.create({ dialog: intro, onComplete: () => closeIntro(), onStart: () => {} });
+    if (!opening) opening = window.UmangAdityaOpening.create({ dialog: intro, onComplete: () => closeIntro(), onStart: () => window.UmangAdityaMusic?.startFromLotus() });
     opening.reset();
     opening.prepare();
   };

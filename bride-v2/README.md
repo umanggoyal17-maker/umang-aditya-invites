@@ -2,13 +2,13 @@
 
 An independent, static redesign of the bride-side wedding invitation. No build,
 framework, server, invitation analytics, external fonts, or backend is required.
-Optional music streams through SoundCloud after a guest chooses to play it.
+Background music is a free, licensed instrumental served from this folder.
 
 ## Isolation
 
 Every new file lives in `bride-v2/`. This version does not import the original
 invitation's code or shared styles and does not write to its local-storage keys.
-It registers no service worker. All artwork is self-hosted.
+It registers no service worker. All artwork, fonts and active audio are self-hosted.
 The original root redirect, `bride/`,
 `bride-wedding-day/`, and `nimantran-assets/` are unchanged.
 
@@ -36,14 +36,16 @@ The original root redirect, `bride/`,
 - Full schedule, families, and directions in the initial HTML, even without JS.
 - Accurate ceremony names, original timings in IST, and explicit unknown Mehndi
   timing. Laavan retains its original 9:15 PM data and its corrected poetic title.
-- Optional Saibo piano instrumental by Parth Bhavsar (thepianoguy05), through
-  the creator's public SoundCloud embed. Guests can start/pause it from the
-  cover or header; the full native player opens in a separate music panel,
-  with attribution and a source link at the end of the invitation. On browsers
-  that require a direct gesture, tap Play inside SoundCloud, then Continue
-  invitation; the same player keeps running without being moved or reloaded.
-  No third-party player requests occur before a guest chooses to play. Music
-  does not start automatically, and playback status follows actual progress.
+- Bombay Summer by Shane Ivers: a free CC BY 4.0 Indian instrumental with
+  bansuri, sitar and tabla, chosen for the warm, gentle direction rather than
+  as a recording or imitation of Saibo. The single local audio element starts
+  directly inside the lotus tap handler, loops through the reveal and scrolling,
+  and has only a small on/off button. There are no player dialogs or embeds.
+  Audio downloads only after a lotus tap or explicit music-button gesture.
+  A remembered off choice is respected, including during opening replays.
+  Reduced-motion, direct-link and repeat visitors can use the music button.
+  Loading/decoding failures do not block the opening or falsely indicate music
+  is playing. Quiet mastering and short fades are baked into the audio file.
 - An all-day wedding-date calendar download with the exact evening schedule in
   its description, native sharing/copy fallback, and a date-aware countdown to
   18 January 2027 at 7:00 PM IST. It refreshes each second while the page is
@@ -61,10 +63,11 @@ No contact numbers, new addresses, guest data, or invented ceremony times are
 added. The existing residential address is retained as requested. This is a
 public invitation: the address and directions remain public. The social preview
 does not include residential or family details. There is no RSVP data collection.
-Choosing music connects to SoundCloud, whose own privacy and cookie practices
-apply. The recording is not downloaded, copied into this repository, extracted,
-edited or synchronized to the opening. Playback can vary by network/browser or
-if the creator later changes availability. The invitation never depends on it.
+There are no SoundCloud, YouTube or other third-party player connections.
+Music is served from GitHub Pages itself. The soundtrack preference uses only
+`umang-aditya:bride-v2:instrumental-music`, never the original invitations' keys.
+Leaving the tab pauses audio; returning can resume the same user-started track.
+The invitation never depends on successful audio playback.
 
 ## Local preview
 
@@ -92,8 +95,9 @@ but WhatsApp's preview cache and actual in-app behaviour are not guaranteed.
 
 Check that the date follows the reveal, every ceremony remains visible without
 tabs, countdown expiry never displays negative values, and no soundtrack is
-requested without guest action. Check actual music progression, pause/resume,
-loading cancellation and provider failures. Automated browser checks cover mobile and
+requested without guest action. Check actual lotus-start audio progression,
+scrolling, looping, pause/resume, remembered mute, rapid toggles and failed audio
+requests. Automated browser checks cover mobile and
 desktop, including gateway/blessing separation and WCAG AA checks.
 
 ## Assets
@@ -113,12 +117,11 @@ distributed under the SIL Open Font License; their licenses are in `assets/`.
 
 ## Music source
 
-Saibo — Instrumental Version by Parth Bhavsar | thepianoguy05:
-https://soundcloud.com/user-190451302/saibo-instrumental-version
-SoundCloud track ID: `1126253347`; published 17 September 2021; approximately
-3 minutes 16 seconds. The creator enables embedding for all. The recording is
-all-rights-reserved, not Creative Commons and not licensed for rehosting.
-Use only its normal, branded SoundCloud embed; do not download or substitute
-a direct media URL. This piano interpretation differs from Naveen Kumar's
-YouTube recording. Native controls, artist attribution and the source link
-remain available. No login, subscription, API credentials or download is used.
+Music: Bombay Summer by Shane Ivers — https://www.silvermansound.com
+
+- Source: https://www.silvermansound.com/free-music/bombay-summer
+- License: https://creativecommons.org/licenses/by/4.0/
+- Attribution, provenance and audio edits: `assets/music/MUSIC-CREDIT.md`.
+- The credit, source and license links remain in the invitation footer.
+- No purchase, account, subscription or payment is used. This is not Saibo.
+- Do not replace it with a commercial recording without the relevant permission.
