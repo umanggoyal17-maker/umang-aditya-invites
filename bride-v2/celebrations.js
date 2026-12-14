@@ -17,6 +17,7 @@
       panels[index].hidden = !selected;
     });
     if (moveFocus) tabs[selectedIndex].focus();
+    schedule.dispatchEvent(new CustomEvent('celebrationchange', { bubbles: true }));
   };
 
   const activateLinkedDay = (scrollToTarget = false) => {

@@ -51,7 +51,19 @@ The original root redirect, `bride/`,
   directions and a matching closing. Mobile follows the approved preview;
   desktop uses a wider, centred keepsake layout.
 - Full schedule, families, and directions in the initial HTML, even without JS.
-- Compact, clearly bordered event rows grouped into three illustrated day cards.
+- Larger panoramic day scenes lead compact, clearly separated event timelines,
+  rather than shrinking each ceremony into a thumbnail. The garden, Haldi-to-
+  Cocktail terrace and wedding mandap keep the jade/ivory/gold palette, with
+  daylight, fairy-light and diya moods respectively.
+  Two small birds occasionally cross the sky, never the text. Garden blossoms
+  sway, Cocktail lights softly glow, wedding diyas flicker, and mountain mist
+  drifts through the date/family/closing landscapes. Only one visible scene is
+  animated at a time, with a bird pair plus one ambient treatment. Text never
+  moves. A small pause/resume button inside each scene controls all scenery
+  independently of music; its preference uses a bride-v2-only storage key.
+  Motion pauses off-screen, during the opening and while the page is hidden.
+  Reduced-motion, no-JavaScript and missing-observer visitors get still artwork;
+  a blocked scenery script never hides invitation content. Printed art is still.
   Accessible 16/17/18 January tabs show one complete day at a time, reducing
   scrolling without changing the continuous invitation. Arrow keys, Home and
   End switch days; direct day/event links select the matching card. All days
@@ -62,7 +74,8 @@ The original root redirect, `bride/`,
   its poetic timing is Taaron Ki Chhaon Meh, on both the card and the calendar
   download. Other timings in IST remain unchanged.
   The party is titled Cocktail throughout, with matching drinks-bar artwork
-  replacing the sitar/tabla illustration; the original asset is left unused.
+  replacing the sitar/tabla illustration. No instruments appear in its panorama;
+  earlier square artwork remains unused rather than being overwritten.
 - Bombay Summer by Shane Ivers: a free CC BY 4.0 Indian instrumental with
   bansuri, sitar and tabla, chosen for the warm, gentle direction rather than
   as a recording or imitation of Saibo. The single local audio element starts
@@ -131,6 +144,10 @@ requested without guest action. Check actual cover-tap audio progression,
 scrolling, looping, pause/resume, remembered mute, rapid toggles and failed audio
 requests. Automated browser checks cover mobile and
 desktop, including gateway/blessing separation and WCAG AA checks.
+Scenery checks also cover actual bird/wing movement inside the sky, motionless
+event text, a single active scene, global pause/resume, remembered motion
+preferences, independent audio, hidden/off-screen pausing, reduced motion,
+print output, blocked scripts/storage and a missing scene image.
 
 ## Assets
 
@@ -142,7 +159,14 @@ copies assembled in the approved ceremonial preview. The illustrations under
 `assets/inside/` are the approved original Mountain Cameo ceremony scenes,
 matching landscape and selected initials. `assets/inside/cocktail-party.webp`
 is a matching replacement scene with a cocktail bar, glasses and a shaker,
-without musical instruments. Earlier `shankh.m4a` and
+without musical instruments. The newer `mehndi-garden-wide.webp`,
+`haldi-cocktail-wide.webp` and `wedding-glow-wide.webp` are independent panoramic
+variations of the approved artwork, used in the day cards. `snow-blossom-spray.webp`,
+`living-diya-bowl.webp` and `living-diya-flame.webp` are separate resized copies
+of the original invitation's decorative assets; the originals are not changed
+or imported at runtime. Bird silhouettes are lightweight decorative SVGs.
+Exact panorama prompts and source details are in `assets/inside/LIVING-SCENES.md`.
+Earlier `shankh.m4a` and
 `wedding-music.m4a` copies remain unused. There are no cousin-card assets.
 `social-preview.html` is the editable 1200 × 630 source;
 `assets/mountain-cameo-og.png` is its rasterised output for social clients.
