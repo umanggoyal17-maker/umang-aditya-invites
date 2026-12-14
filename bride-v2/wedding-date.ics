@@ -5,13 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:umang-aditya-wedding-20270118@umanggoyal17-maker.github.io
-DTSTAMP:20261212T183000Z
+DTSTAMP:20261214T055129Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Umang & Aditya's Wedding
 LOCATION:The Swaram by SK\, Sector 89\, Faridabad\, Haryana
 DESCRIPTION:All times IST (UTC+05:30).\nBaraat Arrival: 7:00 PM.\n
- Jaimala Ceremony: 8:15 PM.\nLaavan: 9:15 PM.\nTaaron Ki Chhaon Mein.
+ Jaimala Ceremony: 8:15 PM.\nLaavan: Taaron Ki Chhaon Meh.
 URL:https://umanggoyal17-maker.github.io/umang-aditya-invites/bride-v2/
 END:VEVENT
 END:VCALENDAR

@@ -55,8 +55,9 @@ The original root redirect, `bride/`,
   remain visible without JavaScript, when the tabs script fails, and in print.
   Small/short screens and enlarged text can still scroll naturally; no event
   content is clipped to force a fixed screen height.
-- Mehndi is 16 January at 5:00 PM as requested. The other original timings in IST
-  remain unchanged. Laavan retains 9:15 PM and its corrected poetic title.
+- Mehndi is 16 January at 5:00 PM as requested. Laavan has no clock time:
+  its poetic timing is Taaron Ki Chhaon Meh, on both the card and the calendar
+  download. Other timings in IST remain unchanged.
   The party is titled Cocktail throughout, with matching drinks-bar artwork
   replacing the sitar/tabla illustration; the original asset is left unused.
 - Bombay Summer by Shane Ivers: a free CC BY 4.0 Indian instrumental with
@@ -82,8 +83,9 @@ The original root redirect, `bride/`,
 The event, venue, map, parent, and grandparent details come from the unchanged
 `nimantran-assets/wedding.js` at original commit `3967a46`. All six bride-side
 ceremonies are retained, with bride-first presentation and #UmangWedsAditya.
-The Mehndi time is the user-provided update above; no other ceremony time is
-changed. No contact numbers, new addresses or guest data are added.
+The Mehndi time and Laavan's poetic timing are the user-provided updates above;
+other ceremony times remain unchanged. No contact numbers, new addresses or
+guest data are added.
 The existing residential address is retained as requested. This is a
 public invitation: the address and directions remain public. The social preview
 does not include residential or family details. There is no RSVP data collection.
