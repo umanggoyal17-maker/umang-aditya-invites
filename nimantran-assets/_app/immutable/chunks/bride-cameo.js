@@ -26,13 +26,13 @@ const sceneDecor = {
     <span class="scenery-diya scenery-diya-right"><img src="${assets.href}living-diya-bowl.webp" alt="" width="112" height="94" loading="lazy" decoding="async"><img class="scenery-flame" data-scene-motion src="${assets.href}living-diya-flame.webp" alt="" width="112" height="94" loading="lazy" decoding="async"></span>`,
 };
 
-export function mountCameoMonogram(stage) {
-  const monogram = new Image(80, 45);
-  monogram.className = 'bride-cameo-mark';
+export function createCameoMonogram(className) {
+  const monogram = new Image(285, 160);
+  monogram.className = className;
   monogram.alt = 'Umang and Aditya monogram';
   monogram.decoding = 'async';
-  monogram.src = new URL('monogram.svg', assets).href;
-  stage.append(monogram);
+  monogram.src = new URL('selected-monogram.png', assets).href;
+  return monogram;
 }
 
 export function mountCameoCelebration(day, timestamp) {
