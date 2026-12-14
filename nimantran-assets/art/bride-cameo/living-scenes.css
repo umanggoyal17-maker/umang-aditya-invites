@@ -1,0 +1,71 @@
+.living-scenery { position: relative; isolation: isolate; overflow: hidden; background: #faf5e9; }
+.living-scenery > .scenery-paint { display: block; width: 100%; height: auto; }
+.scenery-decor { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
+.scenery-flock { position: absolute; z-index: 3; inset: 0; opacity: 0; animation: scenery-birds-cross 28s linear infinite; }
+.scenery-bird { position: absolute; display: block; width: 32px; height: 16px; overflow: visible; fill: #526c61; stroke: #faf5e9; stroke-width: .25px; }
+.scenery-bird-lead { top: 9%; left: -45px; }
+.scenery-bird-follow { top: 18%; left: -87px; width: 23px; height: 12px; opacity: .8; }
+.scenery-wing-left, .scenery-wing-right { transform-box: view-box; transform-origin: 32px 20px; animation: scenery-wings 1.3s ease-in-out infinite alternate; }
+.scenery-wing-right { animation-direction: alternate-reverse; }
+.scenery-bird-follow .scenery-wing-left, .scenery-bird-follow .scenery-wing-right { animation-delay: -.45s; }
+.scenery-spray { position: absolute; z-index: 2; top: -10px; width: clamp(74px, 24%, 115px); aspect-ratio: 1; opacity: .92; transform-origin: 0 0; --spray-mirror: 1; animation: scenery-bough 8s ease-in-out infinite alternate; }
+.scenery-spray-left { left: -12px; }
+.scenery-spray-right { right: -12px; --spray-mirror: -1; transform-origin: 100% 0; animation-delay: -4s; }
+.scenery-spray img { display: block; width: 100%; height: 100%; }
+.scenery-lights { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 42%; }
+.scenery-bulbs { filter: drop-shadow(0 0 2px #ffd682); animation: scenery-lanterns 5s ease-in-out infinite alternate; }
+.scenery-diya { position: absolute; z-index: 2; bottom: -5px; width: clamp(42px, 13%, 58px); aspect-ratio: 112 / 93; }
+.scenery-diya-left { left: 5%; }
+.scenery-diya-right { right: 5%; }
+.scenery-diya img { position: absolute; inset: 0; display: block; width: 100%; height: auto; }
+.scenery-flame { transform-origin: 70% 44%; animation: scenery-flame 2.8s ease-in-out infinite alternate; }
+.scenery-diya-right .scenery-flame { animation-delay: -.9s; }
+.living-scenery [data-scene-motion] { animation-play-state: paused; }
+.living-scenery[data-scene-active="true"] [data-scene-motion] { animation-play-state: running; }
+.living-scenery[data-scene-active="true"] > .scenery-paint { animation: scenery-arrive .45s ease-out; }
+.scenery-toggle { position: absolute; z-index: 5; right: 3px; bottom: 3px; isolation: isolate; display: grid; place-items: center; width: 44px; height: 44px; padding: 14px; border: 0; border-radius: 50%; background: transparent; color: #354f38; cursor: pointer; }
+.scenery-toggle::before { position: absolute; z-index: -1; inset: 6px; border: 1px solid #bfa97a; border-radius: inherit; background: #faf5e9ed; content: ""; }
+.scenery-toggle:hover::before { background: #fffcf2; }
+.scenery-toggle:focus-visible { outline: 3px solid #82632e; outline-offset: 0; }
+.scenery-toggle .scenery-play-icon { display: none; }
+.scenery-toggle[aria-pressed="false"] .scenery-pause-icon { display: none; }
+.scenery-toggle[aria-pressed="false"] .scenery-play-icon { display: block; }
+@keyframes scenery-birds-cross {
+  0% { opacity: 0; transform: translate3d(0, 4px, 0); }
+  2% { opacity: .8; }
+  23% { opacity: .8; }
+  25%, 100% { opacity: 0; transform: translate3d(calc(100% + 140px), -6px, 0); }
+}
+@keyframes scenery-wings { from { transform: scaleY(.55) rotate(-5deg); } to { transform: scaleY(1) rotate(5deg); } }
+@keyframes scenery-bough { from { transform: scaleX(var(--spray-mirror)) rotate(-1.5deg); } to { transform: scaleX(var(--spray-mirror)) rotate(1.5deg); } }
+@keyframes scenery-lanterns { from { opacity: .55; } to { opacity: .95; } }
+@keyframes scenery-flame { from { opacity: .78; transform: scale(.98, .94); } to { opacity: 1; transform: scale(1.02, 1.04); } }
+@keyframes scenery-arrive { from { opacity: .86; transform: scale(1.02); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .living-scenery [data-scene-motion], .living-scenery > .scenery-paint { animation: none !important; }
+  .living-scenery .scenery-decor, .living-scenery .scenery-toggle { display: none !important; }
+}
+@media print {
+  .living-scenery [data-scene-motion], .living-scenery > .scenery-paint { animation: none !important; }
+  .living-scenery .scenery-decor, .living-scenery .scenery-toggle { display: none !important; }
+}
+.scenery-toggle[hidden] { display: none; }
+.bride-cameo-scene {
+  width: min(100%, 600px);
+  aspect-ratio: 2.65;
+  margin-top: 6px;
+  border: 1px solid #c9b98f;
+  border-radius: 14px;
+}
+.bride-cameo-scene > .scenery-paint { height: 100%; object-fit: cover; }
+.bride-cameo-mark {
+  position: absolute;
+  z-index: 8;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  display: none;
+  width: clamp(54px, 16vw, 80px);
+  height: auto;
+  pointer-events: none;
+}
+.stage.done > .bride-cameo-mark { display: block; }
