@@ -22,6 +22,9 @@ The original root redirect, `bride/`,
 - Self-hosted Cormorant Garamond and Manrope, with Great Vibes calligraphy for
   the bride/groom names. Parents' names and the date on the family page use a
   dedicated, genuine bold Manrope font rather than synthetic bold.
+- The function labels in Meet us here use larger 22–27px Georgia bold serif
+  lettering, distinct from the venue names and addresses. No extra font download
+  is needed for this system-font treatment.
 - A full-viewport, tap-anywhere 9.2-second opening: jade doors open in one marble gateway;
   the whole gateway disappears before the gold Ganesh drawing and statue appear;
   the blessing clears before the card reveal. Hard visibility boundaries prevent

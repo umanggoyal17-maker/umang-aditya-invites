@@ -4,6 +4,8 @@
 #mountain-cameo-inside .inside-family h3 { margin-top: 8px; padding-block: 2px; font: 400 clamp(44px, 12vw, 54px)/1.3 "Cameo Names", "Cameo Inside Serif", Georgia, serif; }
 #mountain-cameo-inside .inside-relatives strong, #mountain-cameo-inside #cameo-inside-invitation .inside-endnote strong { font-weight: 700; }
 #mountain-cameo-inside #cameo-inside-invitation .inside-endnote { font-family: "Cameo Inside Sans", sans-serif; }
+#mountain-cameo-inside #venues .inside-function { color: var(--inside-ink); font: 700 clamp(22px, 6vw, 27px)/1.25 Georgia, "Times New Roman", serif; letter-spacing: 0; text-transform: none; }
+#mountain-cameo-inside #venues .inside-function strong { font-weight: 700; }
 
 #mountain-cameo-inside #schedule { scroll-margin-top: 0; }
 #mountain-cameo-inside #schedule .inside-leaf-body { padding: 20px 12px 16px; }
