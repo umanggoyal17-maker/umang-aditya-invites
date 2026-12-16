@@ -27,19 +27,32 @@ function mountExperience() {
   date.id = 'wedding-date';
   date.setAttribute('aria-labelledby', 'bride-date-title');
   ridge.before(date);
-  date.querySelector('.date-reveal').addEventListener('click', event => {
+  const revealButton = date.querySelector('.date-reveal');
+  const dateFrame = date.querySelector('.date-heirloom');
+  let revealTimer;
+  function revealDate() {
+    if (date.classList.contains('date-is-revealed')) return;
+    clearTimeout(revealTimer);
     date.classList.add('date-is-revealed');
-    event.currentTarget.setAttribute('aria-expanded', 'true');
-    event.currentTarget.disabled = true;
+    revealButton.setAttribute('aria-expanded', 'true');
+    revealButton.disabled = true;
     date.querySelector('.wedding-date-display').setAttribute('aria-live', 'polite');
+    dateObserver.disconnect();
     if (!motionPreference.matches) for (let i=0;i<14;i++) {
       const petal = document.createElement('i');
       petal.className = 'date-celebration-petal';
       petal.style.setProperty('--i',i);
-      date.querySelector('.date-heirloom').append(petal);
+      dateFrame.append(petal);
       petal.addEventListener('animationend', () => petal.remove(), {once:true});
     }
-  });
+  }
+  const revealThreshold = Math.min(.95, Math.max(.4, (innerHeight - 48) / dateFrame.getBoundingClientRect().height));
+  const dateObserver = new IntersectionObserver(([entry]) => {
+    clearTimeout(revealTimer);
+    if (entry.isIntersecting && entry.intersectionRatio >= revealThreshold - .01) revealTimer = setTimeout(revealDate, 600);
+  }, { threshold: [0, revealThreshold] });
+  dateObserver.observe(dateFrame);
+  revealButton.addEventListener('click', revealDate);
   ridge.hidden = true;
   const sub = celebrations.querySelector('header .sub');
   if (sub) sub.hidden = true;
@@ -115,15 +128,28 @@ function mountExperience() {
   for (let i=0;i<9;i++) {
     const petal = document.createElement('i');petal.className = 'garden-petal';petal.style.setProperty('--i',i);gardenLife.append(petal);
   }
-  for (let i=0;i<2;i++) {
-    const visitor = document.createElement('i');visitor.className = 'garden-butterfly';visitor.style.setProperty('--i',i);gardenLife.append(visitor);
+  function gardenButterfly(index, extraClass = '') {
+    const visitor = document.createElement('i');
+    visitor.className = `garden-butterfly ${extraClass}`;
+    visitor.style.setProperty('--i',index);
+    visitor.setAttribute('aria-hidden', 'true');
+    visitor.innerHTML = `<svg viewBox="0 0 64 50"><g class="garden-wing"><path d="M32 27C13-6 0 9 6 22c2 5 10 8 20 8C7 29 13 48 23 42c5-3 7-9 9-15Z" fill="#f0ddd0" stroke="#aa8d7d" stroke-width=".7"/><path d="M11 15 30 28 20 39" fill="none" stroke="#fff9e9" stroke-width="1"/></g><g class="garden-wing"><path d="M32 27C51-6 64 9 58 22c-2 5-10 8-20 8 19-1 13 18 3 12-5-3-7-9-9-15Z" fill="#f0ddd0" stroke="#aa8d7d" stroke-width=".7"/><path d="M53 15 34 28 44 39" fill="none" stroke="#fff9e9" stroke-width="1"/></g><path d="M32 19v17m0-16-5-6m5 6 5-6" fill="none" stroke="#80664d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    return visitor;
+  }
+  for (let i=0;i<4;i++) gardenLife.append(gardenButterfly(i, i % 2 ? 'reverse-flight' : ''));
+  for (let i=0;i<4;i++) {
+    const bird = document.createElement('i');
+    bird.className = 'garden-bird';
+    bird.style.setProperty('--i',i);
+    bird.innerHTML = '<svg viewBox="0 0 64 32"><path class="bird-wing" d="M32 20Q16 0 3 10Q20 8 32 20Z"/><path class="bird-wing" d="M32 20Q48 0 61 10Q44 8 32 20Z"/><path d="m27 19 5-2 7 3-8 3Z"/></svg>';
+    gardenLife.append(bird);
   }
   const wishes = ['May love bloom in every season.', 'A lifetime of laughter and togetherness.', 'Here’s to a beautiful forever.', 'Love and blessings, always.'];
   let wish = 0;
   thanks.querySelector('.blessing-button').addEventListener('click', () => {
     thanks.querySelector('.blessing-note').textContent = wishes[wish++ % wishes.length];
     if (motionPreference.matches) return;
-    const flying = document.createElement('i');flying.className = 'garden-butterfly blessing-flight';gardenLife.append(flying);
+    const flying = gardenButterfly(0, 'blessing-flight');gardenLife.append(flying);
     flying.addEventListener('animationend', () => flying.remove(), {once:true});
   });
   const observer = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => target.classList.toggle('feature-in-view', isIntersecting)), {threshold:.05});
