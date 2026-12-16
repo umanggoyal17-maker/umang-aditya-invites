@@ -4,11 +4,15 @@ const brideHeading = r(`<!> <h1 class="sr-only">Umang Goyal &amp; Aditya Arora</
 function y(r,y){e(y,!0);
   const pageLocation = globalThis.location;
   const page = pageLocation?.pathname.split('/').filter(Boolean).at(-1);
-  const brideSide = page === 'bride' || page === 'bride-wedding-day';
+  const sunehraPreview = page === 'bride-sunehra';
+  const brideSide = page === 'bride' || page === 'bride-wedding-day' || sunehraPreview;
   const weddingDayOnly = page === 'wedding-day' || page === 'bride-wedding-day';
   const title = brideSide ? brideInvitationTitle : invitationTitle;
   const description = brideSide
     ? (weddingDayOnly ? brideWeddingDayDescription : brideInvitationDescription)
     : (weddingDayOnly ? weddingDayDescription : invitationDescription);
   const canonicalPath = brideSide || weddingDayOnly ? new URL(pageLocation.pathname, pageLocation.origin).href : '/himadri';
-  let b=weddingFor(f(d(`himadri`),g),{weddingDayOnly,brideSide}),x=`A Ganesh wedding invitation online: touch the gold lotus, light draws Shri Ganesh above the snow peaks and a marble gate opens. Make yours in 5 minutes.`;var S=brideSide?brideHeading():v();c(`2mnm6x`,e=>{var n=_();t(2),l(e,n)});var C=a(S);{let e=s(()=>p(`himadri`,x));u(C,{title,description,path:canonicalPath,get schema(){return i(e)},image:`/og/himadri.jpg`,imageAlt:`Wedding invitation design: Shri Ganesh drawn in light above snow peaks, in jade and ivory`,get fonts(){return m.himadri.fonts},get themeColor(){return m.himadri.themeColor},get background(){return m.himadri.background}})}var w=o(C,4);h(w,{get wedding(){return b}}),l(r,S),n()}export{y as component};
+  const wedding = weddingFor(f(d(`himadri`),g),{weddingDayOnly,brideSide});
+  // The Sunehra preview handles music through its own player. Keep the intro sound effects.
+  const b = sunehraPreview ? { ...wedding, music: '' } : wedding;
+  let x=`A Ganesh wedding invitation online: touch the gold lotus, light draws Shri Ganesh above the snow peaks and a marble gate opens. Make yours in 5 minutes.`;var S=brideSide?brideHeading():v();c(`2mnm6x`,e=>{var n=_();t(2),l(e,n)});var C=a(S);{let e=s(()=>p(`himadri`,x));u(C,{title,description,path:canonicalPath,get schema(){return i(e)},image:`/og/himadri.jpg`,imageAlt:`Wedding invitation design: Shri Ganesh drawn in light above snow peaks, in jade and ivory`,get fonts(){return m.himadri.fonts},get themeColor(){return m.himadri.themeColor},get background(){return m.himadri.background}})}var w=o(C,4);h(w,{get wedding(){return b}}),l(r,S),n()}export{y as component};

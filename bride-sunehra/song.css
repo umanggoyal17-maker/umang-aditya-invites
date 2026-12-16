@@ -1,0 +1,65 @@
+body .sound.himadri-sound,
+html:not(.himadri-view) .song-picker,
+html.locked .song-picker {
+	display: none;
+}
+
+.song-picker {
+	position: fixed;
+	z-index: 24;
+	right: max(16px, env(safe-area-inset-right));
+	bottom: max(16px, env(safe-area-inset-bottom));
+	display: grid;
+	justify-items: end;
+	gap: 10px;
+	color: #2c4a3e;
+	font: 400 15px/1.35 'Mukta', system-ui, sans-serif;
+}
+
+.song-picker button {
+	min-height: 44px;
+	padding: 0.5rem 1rem;
+	border: 1px solid #b89a5c;
+	border-radius: 999px;
+	background: #2c4a3e;
+	color: #fdfbf6;
+	box-shadow: 0 4px 20px #192b2340;
+}
+
+.song-picker :focus-visible {
+	outline: 2px solid #9a7031;
+	outline-offset: 3px;
+}
+
+.song-panel {
+	width: min(390px, calc(100vw - 32px));
+	padding: 8px;
+	border: 1px solid #b89a5c;
+	border-radius: 16px;
+	background: #fdfbf6;
+	box-shadow: 0 10px 24px #192b2340;
+}
+
+.song-panel-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 2px 4px 8px;
+}
+
+.song-panel iframe {
+	display: block;
+	width: 100%;
+	height: auto;
+	min-height: 200px;
+	aspect-ratio: 16 / 9;
+	border: 0;
+	border-radius: 10px;
+}
+
+@media (min-width: 561px) and (hover: hover) and (min-height: 375px) {
+	.song-picker {
+		bottom: calc(max(16px, env(safe-area-inset-bottom)) + 56px);
+	}
+}
