@@ -1,0 +1,58 @@
+/* Watercolor ceremony scenes for the bride invitation. */
+.himadri .card-body > .icon:has(.event-watercolor) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 12px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.event-watercolor {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .event-watercolor { width: min(100%, 230px); }
+}
+
+/* Movement stays inside each card; event details remain still and readable. */
+[data-event-motion] { position: relative; }
+[data-event-motion] .icon:has(.event-watercolor) { position: relative; isolation: isolate; }
+.event-atmosphere { position:absolute; inset:0; pointer-events:none; overflow:hidden; border-radius:20%; }
+.event-watercolor { transition: opacity 1s ease, translate 1s ease; }
+[data-event-motion]:not(.event-arrived) .event-watercolor { opacity:0; translate:0 16px; }
+[data-event-motion] .card-body > :not(.icon) { transition: opacity .8s ease .18s, translate .8s ease .18s; }
+[data-event-motion]:not(.event-arrived) .card-body > :not(.icon) { opacity:0; translate:0 10px; }
+.event-butterfly { position:absolute; z-index:3; top:-18px; right:20px; width:43px; height:36px; pointer-events:none; opacity:0; transform:translate(calc(60px * var(--event-side)), -50px) rotate(-25deg); }
+.event-butterfly svg { width:100%; height:100%; overflow:visible; }
+.event-arrived .event-butterfly { animation:event-butterfly-land 2.8s cubic-bezier(.22,.65,.35,1) .3s both; }
+.event-wing { transform-origin:32px 27px; animation:event-wing-rest 7s ease-in-out 3s infinite; }
+.event-wing-right { animation-direction:reverse; }
+.event-petal { position:absolute; top:-10%; left:calc(10% + var(--petal-i) * 19%); width:7px; height:10px; border-radius:75% 15% 70% 30%; background:var(--event-accent); opacity:0; animation:event-petal-drift 10s linear calc(var(--petal-i) * -2.1s) infinite; }
+.event-fairy-light { position:absolute; left:calc(10% + var(--light-i) * 13%); top:calc(13% + var(--light-i) * 2%); width:3px; height:3px; background:#fff4c5; border-radius:50%; box-shadow:0 0 5px 2px #e6bd73; animation:event-twinkle 3.3s ease-in-out calc(var(--light-i) * -.6s) infinite; }
+.event-firelight { position:absolute; left:37%; bottom:9%; width:26%; height:23%; border-radius:50%; background:radial-gradient(ellipse at 50% 70%, #ffc66a80, #efb46a22 45%, transparent 72%); mix-blend-mode:soft-light; transform-origin:50% 80%; animation:event-fire-flicker 1.7s ease-in-out infinite alternate; }
+[data-event-motion]:not(.event-in-view) :is(.event-petal,.event-fairy-light,.event-firelight,.event-wing) { animation-play-state:paused; }
+@keyframes event-butterfly-land {
+  0% {opacity:0; transform:translate(calc(60px * var(--event-side)), -50px) rotate(-25deg) scale(.8);}
+  25% {opacity:1; transform:translate(calc(-12px * var(--event-side)), -23px) rotate(12deg);}
+  60% {opacity:1; transform:translate(calc(8px * var(--event-side)), -8px) rotate(-8deg);}
+  100% {opacity:1; transform:translate(0,0) rotate(12deg);}
+}
+@keyframes event-wing-rest {0%,12%,28%,100%{transform:scaleX(1)} 18%,24%{transform:scaleX(.3)} 21%{transform:scaleX(.8)}}
+@keyframes event-petal-drift {0%{opacity:0;transform:translate(0,0) rotate(0)} 12%{opacity:.55} 78%{opacity:.4} 100%{opacity:0;transform:translate(22px,270px) rotate(220deg)}}
+@keyframes event-twinkle {0%,100%{opacity:.25;scale:.8}50%{opacity:.95;scale:1.25}}
+@keyframes event-fire-flicker {0%{opacity:.45;scale:.92 1}45%{opacity:.8;scale:1.08 1.12}100%{opacity:.6;scale:1 .94}}
+@media(prefers-reduced-motion:reduce) {
+  [data-event-motion] *, [data-event-motion] *::before {animation:none!important;transition:none!important;}
+  [data-event-motion] .event-watercolor, [data-event-motion] .card-body > :not(.icon) {opacity:1!important;translate:none!important;}
+  .event-butterfly {opacity:1;transform:rotate(12deg);}
+  .event-petal {display:none;}
+}
