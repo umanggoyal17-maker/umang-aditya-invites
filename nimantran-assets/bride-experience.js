@@ -88,8 +88,8 @@ function mountExperience() {
         </div></fieldset>
         <label class="guest-count">Number of guests<input name="guests" type="number" inputmode="numeric" min="1" max="50" value="1" required></label>
         <label>A message for us <small>(optional)</small><textarea name="message" rows="3" maxlength="1000" placeholder="Share your wishes…"></textarea></label>
-        <button class="feature-button" type="submit">Share RSVP on WhatsApp <span aria-hidden="true">↗</span></button>
-        <p class="rsvp-hint">Choose a family contact in WhatsApp to send your reply.</p>
+        <button class="feature-button" type="submit">Send RSVP on WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="rsvp-hint">Opens our WhatsApp chat with your reply ready. Tap Send to confirm.</p>
         <p class="rsvp-status" role="status"></p>
       </form>
     `);
@@ -109,8 +109,8 @@ function mountExperience() {
       const data = new FormData(form);
       const attending = data.get('attendance') === 'Joyfully accept';
       const message = [`RSVP for Umang & Aditya’s wedding — 18 January 2027`, `Name: ${data.get('guestName').trim()}`, `Reply: ${data.get('attendance')}`, ...(attending ? [`Guests: ${data.get('guests')}`] : []), ...(data.get('message').trim() ? [`Message: ${data.get('message').trim()}`] : [])].join('\n');
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-      form.querySelector('.rsvp-status').textContent = 'Your reply is ready. Choose a family contact and tap Send in WhatsApp to complete your RSVP.';
+      window.open(`https://wa.me/918860807835?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      form.querySelector('.rsvp-status').textContent = 'Your reply is ready. Tap Send in our WhatsApp chat to complete your RSVP.';
     });
   }
   const thanks = section('bride-garden-thanks', `
