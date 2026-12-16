@@ -51,8 +51,7 @@ const brideCelebrations = [
     kind: 'mehendi',
     title: 'Mehndi Ceremony',
     local: 'मेहंदी',
-    start: '2027-01-16T00:00:00+05:30',
-    dateOnly: true,
+    start: '2027-01-16T17:00:00+05:30',
     ...brideHome
   },
   {
