@@ -15,7 +15,11 @@ function mountExperience() {
   const date = section('bride-save-date', `
     <p class="feature-kicker">A date to remember</p>
     <h2 id="bride-date-title">Save the Date</h2>
-    <div class="wedding-date-display"><span>Monday</span><strong>18</strong><span>January · 2027</span></div>
+    <div class="date-heirloom">
+      <img class="date-frame-art" src="${new URL('events-watercolor/date-frame.webp', assets)}" alt="" loading="lazy">
+      <div class="wedding-date-display"><span>Monday</span><strong>18</strong><span>January · 2027</span></div>
+      <button class="date-reveal" type="button" aria-label="Reveal our wedding date" aria-expanded="false"><span class="reveal-heart" aria-hidden="true">♡</span><span>A little surprise</span><strong>Tap to reveal our date</strong><span aria-hidden="true">✧</span></button>
+    </div>
     <p class="feature-script">Umang &amp; Aditya</p>
     <p class="feature-venue">The Swaram by SK · Faridabad</p>
     <a class="feature-button" href="#celebrations">Explore the celebrations <span aria-hidden="true">↓</span></a>
@@ -23,15 +27,29 @@ function mountExperience() {
   date.id = 'wedding-date';
   date.setAttribute('aria-labelledby', 'bride-date-title');
   ridge.before(date);
+  date.querySelector('.date-reveal').addEventListener('click', event => {
+    date.classList.add('date-is-revealed');
+    event.currentTarget.setAttribute('aria-expanded', 'true');
+    event.currentTarget.disabled = true;
+    date.querySelector('.wedding-date-display').setAttribute('aria-live', 'polite');
+    if (!motionPreference.matches) for (let i=0;i<14;i++) {
+      const petal = document.createElement('i');
+      petal.className = 'date-celebration-petal';
+      petal.style.setProperty('--i',i);
+      date.querySelector('.date-heirloom').append(petal);
+      petal.addEventListener('animationend', () => petal.remove(), {once:true});
+    }
+  });
   ridge.hidden = true;
   const sub = celebrations.querySelector('header .sub');
   if (sub) sub.hidden = true;
   const countdown = section('bride-countdown', `
     <p class="feature-kicker">Counting down to</p><h2 id="bride-forever-title">Our Forever</h2>
     <span class="feature-ornament" aria-hidden="true">✧</span>
+    <div class="countdown-heirloom"><img class="countdown-frame-art" src="${new URL('events-watercolor/countdown-frame.webp', assets)}" alt="" loading="lazy">
     <div class="forever-clock" role="timer" aria-label="Time until the wedding" aria-live="off">
       ${['Days','Hours','Minutes','Seconds'].map(unit => `<div class="clock-window"><strong data-unit="${unit.toLowerCase()}">00</strong><span>${unit}</span></div>`).join('')}
-    </div><p class="countdown-caption">until a new chapter begins</p>
+    </div></div><p class="countdown-caption">Every heartbeat brings us closer</p>
   `);
   countdown.setAttribute('aria-labelledby', 'bride-forever-title');
   celebrations.after(countdown);
@@ -39,7 +57,7 @@ function mountExperience() {
   function tick() {
     let remaining = Math.max(0, Math.floor((weddingInstant - Date.now()) / 1000));
     const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
-    numbers.forEach((node, i) => { const next = String(values[i]).padStart(2, '0'); if(node.textContent !== next) node.textContent = next; });
+    numbers.forEach((node, i) => { const next = String(values[i]).padStart(2, '0'); if(node.textContent !== next) { node.textContent = next; if (i === 3 && !motionPreference.matches && countdown.classList.contains('feature-in-view')) node.animate([{opacity:.35,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:400,easing:'ease-out'}); } });
     if (!remaining) countdown.querySelector('.countdown-caption').textContent = 'Our forever begins today';
   }
   tick();
@@ -117,7 +135,7 @@ function mountScrollCue() {
   if (!stage || stage.querySelector('.bride-scroll-cue')) return;
   const link = document.createElement('a');
   link.className = 'bride-scroll-cue';
-  link.href = '#wedding-date';
+  link.href = '#families-title';
   link.innerHTML = '<span>Scroll to celebrate</span><span class="scroll-chevron" aria-hidden="true">⌄</span>';
   stage.append(link);
 }
