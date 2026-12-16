@@ -180,3 +180,5 @@ html.bride-experience-ready,html.bride-experience-ready body {background:#faf5e9
   .garden-butterfly {left:calc(12% + var(--i,0)*20%);opacity:.8;rotate:-12deg;}
   .garden-bird {left:calc(12% + var(--i)*22%);opacity:.6;}
 }
+/* The host's invitations omit the timezone footnote. */
+.bride-experience-ready .himadri .celebrations > .times {display:none;}
