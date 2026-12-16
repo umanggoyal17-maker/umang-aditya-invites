@@ -75,41 +75,44 @@ function mountExperience() {
   }
   tick();
   setInterval(() => { if (!document.hidden) tick(); }, 1000);
-  const rsvp = section('bride-rsvp', `
-    <p class="feature-kicker">With love, we invite you</p><h2 id="bride-rsvp-title">Will You Join Us?</h2>
-    <p class="feature-intro">Your presence would make our celebration complete.</p>
-    <form class="bride-rsvp-form">
-      <label>Your name<input name="guestName" autocomplete="name" maxlength="100" required placeholder="Full name"></label>
-      <fieldset><legend>Will you be there?</legend><div class="attendance-options">
-        <label><input type="radio" name="attendance" value="Joyfully accept" checked><span>Joyfully accept</span></label>
-        <label><input type="radio" name="attendance" value="Regretfully decline"><span>Regretfully decline</span></label>
-      </div></fieldset>
-      <label class="guest-count">Number of guests<input name="guests" type="number" inputmode="numeric" min="1" max="50" value="1" required></label>
-      <label>A message for us <small>(optional)</small><textarea name="message" rows="3" maxlength="1000" placeholder="Share your wishes…"></textarea></label>
-      <button class="feature-button" type="submit">Share RSVP on WhatsApp <span aria-hidden="true">↗</span></button>
-      <p class="rsvp-hint">Choose a family contact in WhatsApp to send your reply.</p>
-      <p class="rsvp-status" role="status"></p>
-    </form>
-  `);
-  rsvp.id = 'rsvp';
-  rsvp.setAttribute('aria-labelledby', 'bride-rsvp-title');
-  countdown.after(rsvp);
-  const form = rsvp.querySelector('form');
-  const guestInput = form.elements.guests;
-  form.addEventListener('change', () => {
-    const attending = form.elements.attendance.value === 'Joyfully accept';
-    guestInput.disabled = !attending;
-    form.querySelector('.guest-count').hidden = !attending;
-  });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const attending = data.get('attendance') === 'Joyfully accept';
-    const message = [`RSVP for Umang & Aditya’s wedding — 18 January 2027`, `Name: ${data.get('guestName').trim()}`, `Reply: ${data.get('attendance')}`, ...(attending ? [`Guests: ${data.get('guests')}`] : []), ...(data.get('message').trim() ? [`Message: ${data.get('message').trim()}`] : [])].join('\n');
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-    form.querySelector('.rsvp-status').textContent = 'Your reply is ready. Choose a family contact and tap Send in WhatsApp to complete your RSVP.';
-  });
+  let rsvp = null;
+  if (!/\/bride-wedding-day\/?$/.test(location.pathname)) {
+    rsvp = section('bride-rsvp', `
+      <p class="feature-kicker">With love, we invite you</p><h2 id="bride-rsvp-title">Will You Join Us?</h2>
+      <p class="feature-intro">Your presence would make our celebration complete.</p>
+      <form class="bride-rsvp-form">
+        <label>Your name<input name="guestName" autocomplete="name" maxlength="100" required placeholder="Full name"></label>
+        <fieldset><legend>Will you be there?</legend><div class="attendance-options">
+          <label><input type="radio" name="attendance" value="Joyfully accept" checked><span>Joyfully accept</span></label>
+          <label><input type="radio" name="attendance" value="Regretfully decline"><span>Regretfully decline</span></label>
+        </div></fieldset>
+        <label class="guest-count">Number of guests<input name="guests" type="number" inputmode="numeric" min="1" max="50" value="1" required></label>
+        <label>A message for us <small>(optional)</small><textarea name="message" rows="3" maxlength="1000" placeholder="Share your wishes…"></textarea></label>
+        <button class="feature-button" type="submit">Share RSVP on WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="rsvp-hint">Choose a family contact in WhatsApp to send your reply.</p>
+        <p class="rsvp-status" role="status"></p>
+      </form>
+    `);
+    rsvp.id = 'rsvp';
+    rsvp.setAttribute('aria-labelledby', 'bride-rsvp-title');
+    countdown.after(rsvp);
+    const form = rsvp.querySelector('form');
+    const guestInput = form.elements.guests;
+    form.addEventListener('change', () => {
+      const attending = form.elements.attendance.value === 'Joyfully accept';
+      guestInput.disabled = !attending;
+      form.querySelector('.guest-count').hidden = !attending;
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const attending = data.get('attendance') === 'Joyfully accept';
+      const message = [`RSVP for Umang & Aditya’s wedding — 18 January 2027`, `Name: ${data.get('guestName').trim()}`, `Reply: ${data.get('attendance')}`, ...(attending ? [`Guests: ${data.get('guests')}`] : []), ...(data.get('message').trim() ? [`Message: ${data.get('message').trim()}`] : [])].join('\n');
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      form.querySelector('.rsvp-status').textContent = 'Your reply is ready. Choose a family contact and tap Send in WhatsApp to complete your RSVP.';
+    });
+  }
   const thanks = section('bride-garden-thanks', `
     <img class="thanks-garden-art" src="${new URL('events-watercolor/white-closing-garden.webp', assets)}" alt="" loading="lazy">
     <div class="garden-content"><p class="feature-kicker">With love &amp; gratitude</p><h2 id="bride-thanks-title">Thank You</h2>
@@ -153,7 +156,7 @@ function mountExperience() {
     flying.addEventListener('animationend', () => flying.remove(), {once:true});
   });
   const observer = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => target.classList.toggle('feature-in-view', isIntersecting)), {threshold:.05});
-  [date, countdown, rsvp, thanks].forEach(el => observer.observe(el));
+  [date, countdown, rsvp, thanks].filter(Boolean).forEach(el => observer.observe(el));
   document.documentElement.classList.add('bride-experience-ready');
 }
 function mountScrollCue() {
