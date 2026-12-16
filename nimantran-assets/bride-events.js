@@ -12,7 +12,7 @@ function enhance(image) {
   if (!card || card.dataset.eventMotion) return;
   const kind = image.src.split('/').pop().split('.')[0];
   card.dataset.eventMotion = kind;
-  card.style.setProperty('--event-accent', kind === 'haldi' ? '#d5ae46' : '#c58f9d');
+  card.style.setProperty('--event-accent', kind === 'haldi' ? '#d5ae46' : '#f4f0de');
   card.style.setProperty('--event-side', number++ % 2 ? '-1' : '1');
   const scene = image.parentElement;
   const atmosphere = document.createElement('span');

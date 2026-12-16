@@ -55,7 +55,7 @@
 .himadri .bride-garden-thanks .blessing-note {font-size:16px;font-style:italic;min-height:48px;}
 .himadri .bride-garden-thanks .garden-hashtag {font:400 11px/1.5 'Marcellus',serif;letter-spacing:.1em;margin:20px auto;}
 .garden-life {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;}
-.garden-petal {position:absolute;left:calc(4% + var(--i)*11%);top:-20px;width:8px;height:12px;border-radius:80% 20% 60% 30%;background:#d6a4a5;opacity:0;animation:garden-petal-fall 17s linear calc(var(--i)*-1.9s) infinite;}
+.garden-petal {position:absolute;left:calc(4% + var(--i)*11%);top:-20px;width:8px;height:12px;border-radius:80% 20% 60% 30%;background:#fffdf0;box-shadow:0 1px 3px #596c4938;opacity:0;animation:garden-petal-fall 17s linear calc(var(--i)*-1.9s) infinite;}
 .garden-butterfly {position:absolute;bottom:18%;left:calc(18% + var(--i,0)*58%);width:4px;height:18px;background:#8b7859;border-radius:50%;animation:garden-butterfly-wander 15s ease-in-out calc(var(--i,0)*-7s) infinite;}
 .garden-butterfly::before,.garden-butterfly::after {content:'';position:absolute;top:-6px;width:19px;height:28px;border:1px solid #ba9392;background:radial-gradient(ellipse at 70% 70%,#fff0db,#cf9fa5 75%);box-shadow:inset 0 0 0 3px #f5d8ce88;animation:garden-wing-flutter 1.8s ease-in-out infinite alternate;}
 .garden-butterfly::before {right:2px;border-radius:70% 70% 20% 70%;transform-origin:100% 70%;}
@@ -104,7 +104,7 @@ html.bride-experience-ready,html.bride-experience-ready body {background:#faf5e9
 }
 .bride-experience-ready .himadri .page::after {
   content:'';position:absolute;left:0;right:0;bottom:0;height:1600px;z-index:-1;pointer-events:none;
-  background:url('./art/events-watercolor/closing-garden.webp') center bottom / cover no-repeat;
+  background:url('./art/events-watercolor/white-closing-garden.webp') center bottom / cover no-repeat;
   mask-image:linear-gradient(transparent 0%,#000 45%);-webkit-mask-image:linear-gradient(transparent 0%,#000 45%);
 }
 .bride-experience-ready .himadri .card-body {background:#fffdf54d;box-shadow:0 15px 30px -26px #6c754c40;}
@@ -123,11 +123,11 @@ html.bride-experience-ready,html.bride-experience-ready body {background:#faf5e9
 .date-reveal {position:absolute;inset:25% 20% 23%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;background:transparent;color:#7b603c;cursor:pointer;transition:opacity .7s ease,scale .9s ease;}
 .date-reveal>span:not(.reveal-heart) {font:400 11px/1.6 'Marcellus',serif;letter-spacing:.08em;}
 .date-reveal strong {font:400 27px/1.2 'Pinyon Script',serif;}
-.reveal-heart {font:400 60px/1 'Cormorant Garamond',serif;color:#b7828a;animation:date-heartbeat 3s ease-in-out infinite;}
+.reveal-heart {font:400 60px/1 'Cormorant Garamond',serif;color:#8b9a79;animation:date-heartbeat 3s ease-in-out infinite;}
 .date-reveal:focus-visible {outline:2px solid #ad8d57;outline-offset:3px;border-radius:50%;}
 .date-is-revealed .date-reveal {opacity:0;scale:1.12;pointer-events:none;}
 .date-is-revealed .wedding-date-display {opacity:1;scale:1;}
-.date-celebration-petal {position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:80% 20% 65% 35%;background:#d5a7a4;pointer-events:none;animation:date-petal-burst 2.4s ease-out both;--angle:calc(var(--i)*25.71deg);}
+.date-celebration-petal {position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:80% 20% 65% 35%;background:#fffdf0;box-shadow:0 1px 3px #596c4938;pointer-events:none;animation:date-petal-burst 2.4s ease-out both;--angle:calc(var(--i)*25.71deg);}
 .countdown-heirloom {position:relative;width:min(100%,670px);aspect-ratio:2/1;margin:14px auto 4px;}
 .countdown-frame-art {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 8px #8f754618);}
 .clock-window strong {font-size:clamp(29px,7.5vw,52px);line-height:1.05;}

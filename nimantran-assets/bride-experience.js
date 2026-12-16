@@ -16,7 +16,7 @@ function mountExperience() {
     <p class="feature-kicker">A date to remember</p>
     <h2 id="bride-date-title">Save the Date</h2>
     <div class="date-heirloom">
-      <img class="date-frame-art" src="${new URL('events-watercolor/date-frame.webp', assets)}" alt="" loading="lazy">
+      <img class="date-frame-art" src="${new URL('events-watercolor/white-date-frame.webp', assets)}" alt="" loading="lazy">
       <div class="wedding-date-display"><span>Monday</span><strong>18</strong><span>January · 2027</span></div>
       <button class="date-reveal" type="button" aria-label="Reveal our wedding date" aria-expanded="false"><span class="reveal-heart" aria-hidden="true">♡</span><span>A little surprise</span><strong>Tap to reveal our date</strong><span aria-hidden="true">✧</span></button>
     </div>
@@ -46,7 +46,7 @@ function mountExperience() {
   const countdown = section('bride-countdown', `
     <p class="feature-kicker">Counting down to</p><h2 id="bride-forever-title">Our Forever</h2>
     <span class="feature-ornament" aria-hidden="true">✧</span>
-    <div class="countdown-heirloom"><img class="countdown-frame-art" src="${new URL('events-watercolor/countdown-frame.webp', assets)}" alt="" loading="lazy">
+    <div class="countdown-heirloom"><img class="countdown-frame-art" src="${new URL('events-watercolor/white-countdown-frame.webp', assets)}" alt="" loading="lazy">
     <div class="forever-clock" role="timer" aria-label="Time until the wedding" aria-live="off">
       ${['Days','Hours','Minutes','Seconds'].map(unit => `<div class="clock-window"><strong data-unit="${unit.toLowerCase()}">00</strong><span>${unit}</span></div>`).join('')}
     </div></div><p class="countdown-caption">Every heartbeat brings us closer</p>
@@ -98,7 +98,7 @@ function mountExperience() {
     form.querySelector('.rsvp-status').textContent = 'Your reply is ready. Choose a family contact and tap Send in WhatsApp to complete your RSVP.';
   });
   const thanks = section('bride-garden-thanks', `
-    <img class="thanks-garden-art" src="${new URL('events-watercolor/closing-garden.webp', assets)}" alt="" loading="lazy">
+    <img class="thanks-garden-art" src="${new URL('events-watercolor/white-closing-garden.webp', assets)}" alt="" loading="lazy">
     <div class="garden-content"><p class="feature-kicker">With love &amp; gratitude</p><h2 id="bride-thanks-title">Thank You</h2>
     <span class="feature-ornament" aria-hidden="true">✧</span>
     <p>For your love, your blessings,<br>and for being part of our forever.</p>
